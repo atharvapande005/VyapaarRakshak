@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import os
 import sqlite3
 import uuid
 from contextlib import contextmanager
@@ -15,10 +16,29 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any, Iterator
 
+import postgres_db
 from reader import norm
 
 DEFAULT_DB_PATH = Path(__file__).parent / "shop.sqlite3"
 DEFAULT_BACKUP_DIR = Path(__file__).parent / "backups"
+INTEGRITY_ERRORS = (sqlite3.IntegrityError, postgres_db.PgIntegrityError)
+
+
+def get_database_url() -> str | None:
+    url = os.getenv("DATABASE_URL", "").strip()
+    return url or None
+
+
+def _is_postgres_target(db_path: Path | str) -> bool:
+    if isinstance(db_path, str) and db_path.strip().startswith(("postgresql://", "postgres://")):
+        return True
+    url = get_database_url()
+    if not url:
+        return False
+    try:
+        return Path(db_path).resolve() == DEFAULT_DB_PATH.resolve()
+    except Exception:
+        return False
 
 SCHEMA_VERSION = 9
 
@@ -235,7 +255,13 @@ def connect(db_path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
 
 
 @contextmanager
-def connection(db_path: Path | str = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connection]:
+def connection(db_path: Path | str = DEFAULT_DB_PATH) -> Iterator[Any]:
+    if _is_postgres_target(db_path):
+        url = str(db_path) if isinstance(db_path, str) and db_path.startswith(("postgresql://", "postgres://")) else get_database_url()
+        assert url is not None
+        with postgres_db.pg_connection(url) as pg_con:
+            yield pg_con
+        return
     con = connect(db_path)
     try:
         yield con
@@ -244,7 +270,13 @@ def connection(db_path: Path | str = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connec
 
 
 @contextmanager
-def transaction(db_path: Path | str = DEFAULT_DB_PATH) -> Iterator[sqlite3.Connection]:
+def transaction(db_path: Path | str = DEFAULT_DB_PATH) -> Iterator[Any]:
+    if _is_postgres_target(db_path):
+        url = str(db_path) if isinstance(db_path, str) and db_path.startswith(("postgresql://", "postgres://")) else get_database_url()
+        assert url is not None
+        with postgres_db.pg_transaction(url) as pg_con:
+            yield pg_con
+        return
     con = connect(db_path)
     try:
         con.execute("BEGIN IMMEDIATE")
@@ -2045,6 +2077,10 @@ def init_db(
     backup_dir: Path | str | None = None,
 ) -> dict[str, Any]:
     """Initialize schema, run pending migrations with automatic backup, and seed demo defaults."""
+    if _is_postgres_target(db_path):
+        url = str(db_path) if isinstance(db_path, str) and db_path.startswith(("postgresql://", "postgres://")) else get_database_url()
+        assert url is not None
+        return postgres_db.init_postgres_db(url)
     path = Path(db_path)
     backup_path: Path | None = None
 

@@ -59,8 +59,27 @@ db = root / "shop.sqlite3"
 uploads_dir = root / "protected_uploads"
 week = [(root / "examples" / f"bill-{i}.txt").read_text(encoding="utf8") for i in range(1, 9)]
 
+def _external_payouts_disabled() -> bool:
+    """Block external RazorpayX payouts in cloud deployments until auth is implemented."""
+    return bool(
+        os.getenv("VERCEL")
+        or os.getenv("DISABLE_EXTERNAL_PAYOUTS", "").strip().lower() in ("1", "true", "yes")
+    )
+
+
+def _cloud_uploads_disabled() -> bool:
+    """Disable local filesystem document uploads in cloud deployments until persistent object storage is configured."""
+    return bool(
+        os.getenv("VERCEL")
+        or os.getenv("DISABLE_CLOUD_UPLOADS", "").strip().lower() in ("1", "true", "yes")
+    )
+
+
+_ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+if os.getenv("VERCEL"):
+    _ALLOWED_HOSTS.append("*.vercel.app")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=_ALLOWED_HOSTS)
 
 _FORBIDDEN_SUFFIXES = (".sqlite3", ".sqlite", ".db", ".bak", ".wal", ".shm", ".py", ".bat", ".env")
 
@@ -1050,6 +1069,11 @@ def _execute_payout(
     ref = database.next_payment_ref(con, shop_id)
 
     if provider == "RAZORPAYX_TEST" and not bool(is_demo):
+        if _external_payouts_disabled():
+            raise HTTPException(
+                403,
+                "External RazorpayX payouts are disabled in cloud deployment until secure authentication is implemented.",
+            )
         fa_id = po_row["razorpay_fund_account_id"]
         contact_id = po_row["razorpay_contact_id"]
         masked = po_row["razorpay_beneficiary_masked"] or f"{po_row['supplier_name']} | {fa_id}"
@@ -2039,6 +2063,9 @@ def api_meta():
             "payment_provider": _get_shop_provider(con, shop_id),
             "razorpay_test_configured": razorpay_service.is_test_mode_configured(),
             "razorpay_account_configured": bool(razorpay_service.get_configured_account_number()),
+            "db_backend": "postgresql" if database._is_postgres_target(db) else "sqlite",
+            "cloud_payouts_disabled": _external_payouts_disabled(),
+            "cloud_uploads_disabled": _cloud_uploads_disabled(),
         }
 
 
@@ -2072,6 +2099,11 @@ def get_payment_provider():
 def update_payment_provider(payload: PaymentProviderUpdate):
     ensure_db()
     if payload.provider == "RAZORPAYX_TEST":
+        if _external_payouts_disabled():
+            raise HTTPException(
+                403,
+                "External payouts are disabled in cloud deployments until secure authentication is implemented. Use LOCAL_SIMULATION.",
+            )
         if not razorpay_service.is_test_mode_configured():
             raise HTTPException(
                 400,
@@ -2172,7 +2204,7 @@ def link_razorpay_beneficiary(supplier_id: int, account_id: int, payload: LinkRa
             )
             updated = dict(con.execute("SELECT * FROM supplier_accounts WHERE id = ?", (account_id,)).fetchone())
             return {"account": updated, "razorpay": ver}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, f"Fund account {fund_account_id} is already linked to another supplier account.")
 
 
@@ -2450,7 +2482,7 @@ def create_supplier(payload: SupplierCreate):
             )
             sup = dict(con.execute("SELECT * FROM suppliers WHERE id = ?", (sup_id,)).fetchone())
             return {"supplier": sup, "account": account}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "A supplier with this business name or account reference already exists.")
 
 
@@ -2492,7 +2524,7 @@ def update_supplier(supplier_id: int, payload: SupplierUpdate):
                 created_at=now,
             )
             return {"supplier": sup}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Another supplier already uses that business name.")
 
 
@@ -2515,7 +2547,7 @@ def delete_supplier(supplier_id: int):
                 is_demo=int(existing["is_demo"]), metadata={"supplier_id": supplier_id}, created_at=now,
             )
             return {"deleted": True, "id": supplier_id}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Cannot delete supplier with existing purchase orders or payments.")
 
 
@@ -2566,7 +2598,7 @@ def create_supplier_account(supplier_id: int, payload: SupplierAccountCreate):
                 created_at=now,
             )
             return {"account": acc}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Account reference already registered for this supplier.")
 
 
@@ -2947,7 +2979,7 @@ def create_purchase_order(payload: PurchaseOrderCreate):
                 "purchase_order": _serialize_order(row, item_count=len(rec["items"]), delivery_status=rec["overall_status"]),
                 "items": rec["items"],
             }
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Purchase order number or item line already exists.")
 
 
@@ -3007,7 +3039,7 @@ def delete_purchase_order(po_id: int):
                 amount_paise=int(existing["total_paise"]), is_demo=int(existing["is_demo"]), created_at=now,
             )
             return {"deleted": True, "id": po_id}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Cannot delete purchase order referenced by goods received or payments.")
 
 
@@ -3061,7 +3093,7 @@ def create_order_item(po_id: int, payload: OrderItemCreate):
                     con.execute("UPDATE purchase_orders SET total_paise = ?, updated_at = ? WHERE id = ?", (total, now, po_id))
             item = dict(con.execute("SELECT * FROM order_items WHERE id = ?", (int(cur.lastrowid),)).fetchone())
             return {"item": item}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Line number already exists on this purchase order.")
 
 
@@ -3342,7 +3374,7 @@ def create_goods_received(payload: GoodsReceivedCreate):
 
             # Fallback if called without items and without order_item_id
             require(False, "Select a purchase order with items and enter received quantities.", 400)
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "Duplicate GRN number or receipt line already exists.")
 
 
@@ -3427,6 +3459,11 @@ def extract_invoice_document(
     consent: bool = Form(default=False),
 ):
     """Upload a synthetic invoice document, store it in protected local storage, and return structured extraction."""
+    if _cloud_uploads_disabled():
+        raise HTTPException(
+            503,
+            "Document uploads are disabled in cloud deployments until persistent object storage is configured. Use Manual Itemized Entry or run locally.",
+        )
     ensure_db()
     if use_gemini and not consent:
         raise HTTPException(
@@ -4021,7 +4058,7 @@ def create_approval(payload: ApprovalCreate):
             _rotate_version(con, shop_id)
             row = dict(con.execute("SELECT * FROM approvals WHERE id = ?", (int(cur.lastrowid),)).fetchone())
             return {"approval": row}
-    except sqlite3.IntegrityError as exc:
+    except database.INTEGRITY_ERRORS as exc:
         _handle_integrity(exc, "A pending approval request already exists for this invoice.")
 
 
