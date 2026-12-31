@@ -445,8 +445,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     source TEXT NOT NULL DEFAULT 'manual' CHECK (source IN ('manual', 'sample_week', 'api', 'legacy_migration')),
     is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')),
-    updated_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')),
-    UNIQUE (shop_id, period_type, period_start, period_end)
+    updated_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'))
 );
 
 CREATE TABLE IF NOT EXISTS invoice_items (
@@ -533,8 +532,7 @@ CREATE TABLE IF NOT EXISTS approvals (
     decided_at TEXT,
     is_demo INTEGER NOT NULL DEFAULT 0 CHECK (is_demo IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')),
-    updated_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')),
-    UNIQUE (shop_id, period_type, period_start, period_end)
+    updated_at TEXT NOT NULL DEFAULT (to_char(NOW() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'))
 );
 
 CREATE TABLE IF NOT EXISTS audit_logs (
@@ -687,6 +685,9 @@ def _reconcile_existing_pg_schema(con: PgConnection) -> list[str]:
             con.execute("UPDATE users SET full_name = username")
         con.execute("ALTER TABLE users ALTER COLUMN full_name SET NOT NULL")
         actions.append("users.full_name added & backfilled")
+    if "display_name" in user_cols:
+        con.execute("ALTER TABLE users ALTER COLUMN display_name DROP NOT NULL")
+        actions.append("users.display_name made nullable")
     if "email" not in user_cols:
         con.execute("ALTER TABLE users ADD COLUMN email TEXT")
         actions.append("users.email added")
