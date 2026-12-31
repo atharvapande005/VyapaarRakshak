@@ -1,0 +1,5 @@
+Invoice: INV-006
+Supplier: Krishna Oil
+Order: PO-106
+Amount: 4000
+Account: TEST-1002

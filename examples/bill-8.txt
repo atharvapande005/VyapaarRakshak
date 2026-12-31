@@ -1,0 +1,5 @@
+Invoice: INV-007
+Supplier: Ganesh Foods
+Order: PO-107
+Amount: 3000
+Account: TEST-1003

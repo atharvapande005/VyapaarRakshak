@@ -1,0 +1,2997 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VyapaarRakshak | Accounts payable</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        :root {
+            color-scheme: light;
+            --bg: #fff;
+            --side: #f6f7f9;
+            --line: #dfe3e8;
+            --ink: #182230;
+            --sub: #566477;
+            --blue: #174bb8;
+            --active: #e6edfc;
+            --good: #087454;
+            --warn: #915200;
+            --bad: #b22d36;
+            --soft: #eef1f5;
+            --rail: 216px
+        }
+
+        :root[data-theme=dark] {
+            color-scheme: dark;
+            --bg: #15191f;
+            --side: #101318;
+            --line: #323944;
+            --ink: #e7ebf1;
+            --sub: #acb6c6;
+            --blue: #91b6ff;
+            --active: #203256;
+            --good: #65d5b1;
+            --warn: #f1bd64;
+            --bad: #ff9195;
+            --soft: #202731
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.48 "Segoe UI", system-ui, sans-serif;
+            font-variant-numeric: tabular-nums
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: 26px;
+            letter-spacing: -.8px;
+            font-weight: 650
+        }
+
+        h2 {
+            font-size: 17px;
+            letter-spacing: -.25px
+        }
+
+        h3 {
+            font-size: 14px
+        }
+
+        p {
+            margin: 10px 0
+        }
+
+        small,
+        .muted,
+        footer {
+            color: var(--sub);
+            font-size: 12.5px
+        }
+
+        button,
+        select,
+        input,
+        textarea {
+            font: inherit;
+            font-size: 13px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--bg);
+            color: inherit;
+            padding: 8px 11px;
+            max-width: 100%
+        }
+
+        button {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 550;
+            min-height: 34px
+        }
+
+        button:hover:enabled {
+            background: var(--soft)
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default
+        }
+
+        button.primary {
+            background: #174bb8;
+            color: white;
+            border-color: #174bb8
+        }
+
+        button.primary:hover:enabled {
+            background: #103e99
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px
+        }
+
+        svg {
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+            flex: none
+        }
+
+        .flex,
+        .row,
+        .brand,
+        header {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .row,
+        header {
+            justify-content: space-between
+        }
+
+        .row,
+        .flex {
+            flex-wrap: wrap
+        }
+
+        aside {
+            position: fixed;
+            inset: 0 auto 0 0;
+            background: var(--side);
+            width: var(--rail);
+            padding: 0 12px 16px;
+            border-right: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            overflow: auto
+        }
+
+        .brand {
+            height: 60px;
+            flex: none;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: -.65px;
+            padding: 0 7px;
+            gap: 7px
+        }
+
+        .brand svg {
+            width: 26px;
+            height: 26px;
+            color: var(--blue)
+        }
+
+        .group {
+            font-size: 10px;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            font-weight: 650;
+            color: var(--sub);
+            margin: 25px 11px 9px
+        }
+
+        nav button,
+        aside>button {
+            border: 0;
+            background: none;
+            width: 100%;
+            justify-content: flex-start;
+            padding: 10px 11px;
+            gap: 11px;
+            margin-bottom: 2px;
+            color: var(--sub)
+        }
+
+        nav button.active,
+        nav button.active:hover {
+            background: var(--active);
+            color: var(--blue)
+        }
+
+        nav button span {
+            margin-left: auto;
+            font-size: 12px
+        }
+
+        .grow {
+            flex: 1;
+            min-height: 28px
+        }
+
+        .store {
+            border-top: 1px solid var(--line);
+            padding: 16px 10px 1px;
+            font-size: 13px
+        }
+
+        .store small {
+            display: block
+        }
+
+        main {
+            margin-left: var(--rail)
+        }
+
+        header {
+            height: 60px;
+            padding: 0 3.5%;
+            border-bottom: 1px solid var(--line);
+            font-size: 13px
+        }
+
+        header span {
+            color: var(--sub)
+        }
+
+        .test {
+            border-left: 2px solid #ca8522;
+            padding-left: 9px;
+            color: var(--sub);
+            font-size: 12px
+        }
+
+        .wrap {
+            max-width: 1560px;
+            padding: 28px 3.5%;
+            margin: auto
+        }
+
+        #heading {
+            margin-bottom: 22px
+        }
+
+        #heading small {
+            display: block;
+            margin-top: 3px
+        }
+
+        .figures {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 18px 0;
+            border-block: 1px solid var(--line)
+        }
+
+        .figures div {
+            padding: 0 0 0 12%;
+            border-left: 1px solid var(--line)
+        }
+
+        .figures div:first-child {
+            border: 0;
+            padding: 0
+        }
+
+        .figures b {
+            display: block;
+            font-size: clamp(21px, 1.8vw, 28px);
+            font-weight: 600;
+            letter-spacing: -.65px;
+            margin-top: 3px
+        }
+
+        .figures small {
+            font-weight: 500
+        }
+
+        .figures div:first-child b {
+            color: var(--blue)
+        }
+
+        #reserve:not(:empty),
+        #notice:not(:empty) {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--warn)
+        }
+
+        #notice:not(:empty) {
+            color: var(--good)
+        }
+
+        .toolbar {
+            margin-top: 26px;
+            gap: 12px
+        }
+
+        .filters {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            max-width: 100%
+        }
+
+        .filters button {
+            white-space: nowrap;
+            border: 0;
+            border-radius: 0;
+            border-bottom: 2px solid transparent;
+            background: none;
+            padding: 10px 1px;
+            color: var(--sub);
+            min-height: 43px
+        }
+
+        .filters button.selected {
+            border-color: var(--blue);
+            color: var(--blue)
+        }
+
+        .filters span {
+            font-size: 12px;
+            font-weight: 400
+        }
+
+        .search {
+            position: relative;
+            max-width: 100%
+        }
+
+        .search input {
+            width: 236px;
+            padding-left: 33px
+        }
+
+        .search svg {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 10px;
+            color: var(--sub)
+        }
+
+        .scroll {
+            overflow: auto;
+            margin-top: 16px
+        }
+
+        #bills .scroll {
+            margin-top: 6px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+            font-size: 13px
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle
+        }
+
+        th {
+            background: var(--side);
+            font-size: 12px;
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--sub);
+            border-top: 1px solid var(--line);
+            padding-block: 10px
+        }
+
+        tr:hover td {
+            background: var(--side)
+        }
+
+        td {
+            overflow-wrap: anywhere;
+            min-width: 80px
+        }
+
+        td small {
+            display: block;
+            font-size: 12px;
+            margin-top: 2px
+        }
+
+        #bills td:first-child {
+            min-width: 55px;
+            color: var(--sub)
+        }
+
+        #bills td:nth-child(2) {
+            min-width: 148px;
+            font-weight: 550
+        }
+
+        #bills td:nth-child(3) {
+            white-space: nowrap
+        }
+
+        #bills :is(td, th):nth-child(4),
+        #bills :is(td, th):last-child {
+            text-align: right;
+            white-space: nowrap
+        }
+
+        #bills td:nth-child(4) {
+            font-weight: 600
+        }
+
+        #bills td:nth-child(6) {
+            min-width: 140px;
+            color: var(--sub)
+        }
+
+        .link {
+            padding: 3px 0;
+            min-height: 26px;
+            background: none;
+            border: 0;
+            color: var(--blue)
+        }
+
+        .link:hover:enabled {
+            background: none;
+            text-decoration: underline
+        }
+
+        .status {
+            display: inline-flex;
+            gap: 7px;
+            align-items: center;
+            font-size: 12.5px;
+            font-weight: 550;
+            white-space: nowrap
+        }
+
+        .status:before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%
+        }
+
+        .Paid {
+            color: var(--good)
+        }
+
+        .Review {
+            color: var(--warn)
+        }
+
+        .Blocked {
+            color: var(--bad)
+        }
+
+        .Rejected {
+            color: var(--sub)
+        }
+
+        .empty {
+            text-align: center;
+            padding: 52px 14px;
+            color: var(--sub);
+            border-block: 1px solid var(--line)
+        }
+
+        .empty h2 {
+            color: var(--ink)
+        }
+
+        .footline {
+            padding: 12px 0;
+            font-size: 12px;
+            color: var(--sub)
+        }
+
+        footer {
+            margin: 24px 0 8px
+        }
+
+        dialog {
+            margin: 0 0 0 auto;
+            width: min(484px, 100%);
+            height: 100%;
+            max-height: 100%;
+            max-width: 100%;
+            background: var(--bg);
+            color: var(--ink);
+            border: 0;
+            border-left: 1px solid var(--line);
+            padding: 24px;
+            overflow-wrap: anywhere
+        }
+
+        dialog::backdrop {
+            background: #09162c59
+        }
+
+        dialog h1 {
+            margin: 22px 0 3px
+        }
+
+        dialog .scroll {
+            margin: 20px 0
+        }
+
+        dialog td {
+            min-width: 0;
+            padding: 11px 7px
+        }
+
+        dialog th {
+            padding-inline: 7px
+        }
+
+        dialog .diff {
+            color: var(--bad);
+            background: var(--side);
+            font-weight: 600
+        }
+
+        dialog .buttons {
+            border-top: 1px solid var(--line);
+            margin-top: 24px;
+            padding-top: 18px
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 550;
+            font-size: 13px;
+            color: var(--blue)
+        }
+
+        details {
+            margin-top: 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px
+        }
+
+        .grid section {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            min-width: 0
+        }
+
+        input[type=file] {
+            display: block;
+            width: 100%;
+            padding: 22px 14px;
+            background: var(--side)
+        }
+
+        textarea,
+        pre {
+            font: 14px/1.65 Consolas, monospace;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            margin: 12px 0
+        }
+
+        pre {
+            background: var(--side);
+            padding: 12px;
+            margin: 0
+        }
+
+        details pre {
+            margin-top: 12px
+        }
+
+        .scroll+h2,
+        .scroll+button {
+            margin-top: 24px
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 22px 0
+        }
+
+        .bars {
+            display: flex;
+            align-items: end;
+            gap: 5%;
+            height: 145px;
+            margin: 14px 0 36px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bars button {
+            position: relative;
+            border: 0;
+            background: var(--blue);
+            flex: 1;
+            padding: 0;
+            min-height: 4px;
+            border-radius: 2px 2px 0 0
+        }
+
+        .bars button:hover:enabled {
+            background: var(--good)
+        }
+
+        .bars span {
+            position: absolute;
+            top: calc(100% + 5px);
+            color: var(--sub);
+            font-size: 11px
+        }
+
+        .legend button {
+            display: flex;
+            width: 100%;
+            padding: 9px 0;
+            border: 0;
+            border-radius: 0;
+            border-bottom: 1px solid var(--line);
+            justify-content: space-between
+        }
+
+        @media(max-width:1050px) {
+            :root {
+                --rail: 190px
+            }
+
+            .brand {
+                font-size: 15px
+            }
+
+            .wrap {
+                padding-inline: 20px
+            }
+
+            td,
+            th {
+                padding-inline: 8px
+            }
+        }
+
+        @media(max-width:920px) {
+            aside {
+                position: static;
+                width: auto;
+                padding: 0 14px
+            }
+
+            .brand {
+                height: 48px
+            }
+
+            .grow,
+            .store,
+            .group {
+                display: none
+            }
+
+            nav {
+                display: flex;
+                overflow: auto
+            }
+
+            nav button {
+                width: auto;
+                white-space: nowrap
+            }
+
+            aside>button {
+                position: absolute;
+                right: 10px;
+                top: 5px;
+                width: auto
+            }
+
+            aside>button#reset {
+                position: static;
+                padding: 4px 10px;
+                min-height: 25px;
+                font-size: 12px
+            }
+
+            main {
+                margin: 0
+            }
+
+            header {
+                height: 43px;
+                padding-inline: 18px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .toolbar {
+                align-items: stretch
+            }
+
+            .search,
+            .search input {
+                width: 100%
+            }
+        }
+
+        @media(max-width:680px) {
+            .wrap {
+                padding: 18px 14px
+            }
+
+            .figures {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 16px
+            }
+
+            .figures div:nth-child(3) {
+                border: 0;
+                padding: 0
+            }
+
+            .figures b {
+                font-size: 22px
+            }
+
+            .filters {
+                gap: 14px
+            }
+
+            .toolbar {
+                margin-top: 14px
+            }
+
+            header span {
+                display: none
+            }
+
+            #bills table,
+            #bills tbody {
+                display: block
+            }
+
+            #bills thead {
+                display: none
+            }
+
+            #bills tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 4px 8px;
+                padding: 13px 0;
+                border-top: 1px solid var(--line)
+            }
+
+            #bills td {
+                border: 0;
+                padding: 0;
+                min-width: 0 !important
+            }
+
+            #bills td:first-child {
+                grid-area: 2/2;
+                text-align: right
+            }
+
+            #bills td:nth-child(2) {
+                grid-area: 1/1
+            }
+
+            #bills td:nth-child(3) {
+                grid-area: 2/1;
+                color: var(--sub)
+            }
+
+            #bills td:nth-child(4) {
+                grid-area: 1/2
+            }
+
+            #bills td:nth-child(5) {
+                grid-area: 3/1
+            }
+
+            #bills td:nth-child(6) {
+                grid-area: 4/1;
+                font-size: 12px
+            }
+
+            #bills td:last-child {
+                grid-area: 3/2/5/3
+            }
+
+            #bills td small {
+                display: inline;
+                margin-left: 8px
+            }
+
+            .grid section,
+            dialog {
+                padding: 14px
+            }
+
+            .grid {
+                gap: 14px
+            }
+
+            h1 {
+                font-size: 23px
+            }
+
+            .test {
+                font-size: 11px
+            }
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sub)
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            margin: 0
+        }
+
+        .field input[readonly],
+        .field input:disabled {
+            background: var(--side);
+            color: var(--sub)
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 14px 0
+        }
+
+        .form-grid.cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .form-grid .span-2 {
+            grid-column: span 2
+        }
+
+        .form-grid .span-all {
+            grid-column: 1 / -1
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 16px;
+            background: var(--bg)
+        }
+
+        .item-table td {
+            padding: 8px 6px;
+            min-width: 0;
+            vertical-align: middle
+        }
+
+        .item-table th {
+            padding: 9px 6px
+        }
+
+        .item-table input,
+        .item-table select {
+            width: 100%;
+            min-width: 72px;
+            padding: 6px 8px;
+            margin: 0
+        }
+
+        .num {
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .grand-box {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+            margin-top: 8px
+        }
+
+        .grand-box b {
+            font-size: 20px;
+            letter-spacing: -.4px
+        }
+
+        .vbadge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 550;
+            white-space: nowrap
+        }
+
+        .vbadge:before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor
+        }
+
+        .v-verified,
+        .v-fully {
+            color: var(--good)
+        }
+
+        .v-pending,
+        .v-partially {
+            color: var(--warn)
+        }
+
+        .v-unverified,
+        .v-not {
+            color: var(--sub)
+        }
+
+        .v-rejected {
+            color: var(--bad)
+        }
+
+        dialog.wide {
+            width: min(760px, 100%)
+        }
+
+        .help {
+            font-size: 12px;
+            color: var(--sub);
+            margin-top: 2px
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: 12.5px;
+            margin-top: 6px
+        }
+
+        .info-kv {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 18px;
+            margin: 14px 0;
+            padding: 14px;
+            background: var(--side);
+            border: 1px solid var(--line);
+            border-radius: 6px
+        }
+
+        .info-kv small {
+            display: block;
+            font-size: 11.5px;
+            color: var(--sub)
+        }
+
+        @media(max-width:920px) {
+            .form-grid,
+            .form-grid.cols-2,
+            .info-kv,
+            .split-screen {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid .span-2 {
+                grid-column: span 1
+            }
+
+            .panel {
+                padding: 14px
+            }
+        }
+
+        .split-screen {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+            align-items: start
+        }
+
+        .dropzone {
+            border: 1.5px dashed var(--line);
+            border-radius: 6px;
+            padding: 22px 16px;
+            text-align: center;
+            background: var(--side);
+            cursor: pointer
+        }
+
+        .dropzone.drag {
+            border-color: var(--blue);
+            background: var(--active)
+        }
+
+        .preview-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line);
+            margin-top: 12px
+        }
+
+        .preview-toolbar button {
+            padding: 4px 9px;
+            min-height: 28px;
+            font-size: 12px
+        }
+
+        .preview-stage {
+            overflow: auto;
+            max-height: 560px;
+            min-height: 300px;
+            background: var(--side);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start
+        }
+
+        .preview-stage img {
+            max-width: 100%;
+            transform-origin: center top;
+            transition: transform .15s ease;
+            border: 1px solid var(--line);
+            background: #fff
+        }
+
+        .preview-stage pre {
+            width: 100%;
+            min-height: 220px
+        }
+
+        .preview-stage.fullscreen {
+            position: fixed;
+            inset: 16px;
+            z-index: 9999;
+            max-height: none;
+            box-shadow: 0 12px 48px #0006
+        }
+
+        .uncertain-flag {
+            color: var(--warn);
+            font-weight: 600
+        }
+
+        .checks-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        .check-item {
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 8px 10px;
+            background: var(--side)
+        }
+
+        .check-item small {
+            display: block;
+            font-size: 11.5px;
+            margin-top: 2px
+        }
+
+        .chk-Passed {
+            color: var(--good);
+            font-weight: 600
+        }
+
+        .chk-Failed {
+            color: var(--bad);
+            font-weight: 600
+        }
+
+        .chk-Review {
+            color: var(--warn);
+            font-weight: 600
+        }
+
+        .chk-Not {
+            color: var(--sub);
+            font-weight: 550
+        }
+
+        .wrap-cell {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            max-width: 240px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .kpi-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 14px;
+            background: var(--side);
+        }
+
+        .kpi-card small {
+            display: block;
+            color: var(--sub);
+            font-size: 11.5px;
+            margin-bottom: 4px;
+        }
+
+        .kpi-card b {
+            font-size: 20px;
+            letter-spacing: -0.02em;
+            display: block;
+        }
+
+        .kpi-card .kpi-sub {
+            font-size: 11px;
+            color: var(--sub);
+            margin-top: 3px;
+            display: block;
+        }
+
+        .cmp-row {
+            margin: 10px 0;
+        }
+
+        .cmp-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+        }
+
+        .cmp-track {
+            height: 8px;
+            background: var(--line);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 3px;
+        }
+
+        .cmp-fill-ai {
+            height: 100%;
+            background: var(--accent, #1e3a8a);
+        }
+
+        .cmp-fill-hu {
+            height: 100%;
+            background: var(--good);
+        }
+
+        .status.Processing {
+            color: var(--warn);
+        }
+
+        .modified-field {
+            border-color: var(--warn) !important;
+            background: var(--active) !important
+        }
+
+        .method-pill {
+            display: inline-block;
+            border: 1px solid var(--line);
+            background: var(--side);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            color: var(--sub)
+        }
+
+        @media(max-width:680px) {
+            .checks-list {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside>
+        <div class="brand"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                <path d="M0 4h7l8 20H8zM12 4h6l-4 10-3-7zM21 4h7l-10 20-3-8z" />
+            </svg>VyapaarRakshak</div>
+        <nav id="tabs"></nav>
+        <div class="grow"></div>
+        <button id="theme" onclick="toggleTheme()">Dark mode</button>
+        <button id="reset" onclick="resetWeek()">Reset demo data</button>
+        <div class="store"><b>Demo Kirana</b><small>Shop owner</small></div>
+    </aside>
+    <main>
+        <header>
+            <div class="flex"><span>Accounts payable &nbsp; / &nbsp;</span><b id="place">Invoices</b></div>
+            <div class="test">Test mode · Simulated payments</div>
+        </header>
+        <div class="wrap">
+            <div class="row" id="heading">
+                <div>
+                    <h1 id="title">Supplier invoices</h1><small>28 Dec 2026 – 3 Jan 2027</small>
+                </div>
+                <div id="actions" class="flex"><button id="run" disabled onclick="runWeek()">Run sample
+                        week</button><button id="export" onclick="download()">Export log</button><button class="primary"
+                        onclick="go(1)">+ New invoice</button></div>
+            </div>
+            <div id="charts"></div>
+            <div id="reserve"></div>
+            <div id="notice" role="status"></div>
+            <div id="view"></div>
+            <footer>Demo Kirana &nbsp;·&nbsp; INR &nbsp;·&nbsp; Synthetic invoices only</footer>
+        </div>
+    </main>
+    <dialog id="modal" aria-labelledby="reviewTitle">
+        <div class="row">
+            <h2 id="reviewTitle">Invoice details</h2><button onclick="$('modal').close()">Close</button>
+        </div>
+        <div id="details"></div>
+    </dialog>
+    <script>
+        'use strict';
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+        const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        const moneyPaise = p => money((Number(p) || 0) / 100);
+        const toPaise = v => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : 0; };
+        const calcLinePaise = (qty, unitPriceInr) => {
+            const q = Number(qty), p = Number(unitPriceInr);
+            if (!Number.isFinite(q) || q < 0 || !Number.isFinite(p) || p < 0) return 0;
+            return Math.round(q * Math.round(p * 100));
+        };
+        const fmtQty = v => {
+            const n = Number(v || 0);
+            return Number.isInteger(n) ? String(n) : n.toFixed(4).replace(/\.?0+$/, '');
+        };
+
+        let orders = [], week = [], cloud = false, ocr = false;
+        let dbSuppliers = [], dbAuditLogs = [], dbGoodsReceived = [], dbApprovals = [], dbPayments = [], dbBudget = null;
+        let meta = { unit_options: ['Kilogram', 'Gram', 'Litre', 'Millilitre', 'Piece', 'Box', 'Packet', 'Dozen', 'Other'], next_supplier_code: 'SUP-0001', next_po_number: 'PO-101', next_grn_number: 'GRN-101', today: new Date().toISOString().slice(0, 10) };
+        let poDraftItems = [];
+        let grnDraft = { poId: null, data: null };
+        let showSupplierForm = false, showPoForm = false, showGrnForm = false;
+
+        const days = 'Mon Mon Tue Wed Thu Fri Sat Sun'.split(' ');
+        const labels = [['Invoice', 'Supplier', 'Order', 'Amount', 'Account'], ['बिल संख्या', 'आपूर्तिकर्ता', 'खरीद आदेश', 'राशि', 'खाता'], ['बिल क्रमांक', 'पुरवठादार', 'खरेदी आदेश', 'रक्कम', 'खाते']];
+        function sample(i, l = 0, change = {}) {
+            let base = orders[i] || orders[0];
+            if (!base) return '';
+            let o = { ...base, ...change };
+            let num = Math.min(orders.length, Math.max(1, i + 1));
+            return ['INV-00' + num, o.supplier, o.po, o.amount, o.account].map((v, k) => labels[l][k] + ': ' + v).join('\n');
+        }
+        const norm = s => String(s || '').normalize('NFKC').trim().toUpperCase().replace(/[०-९]/g, c => c.charCodeAt(0) - 2406);
+
+        let state, tab = 0, busy = false, filter = 'All', query = '';
+        let sideSeq = 0, pollTimer = null, pollCount = 0, pollingBusy = false;
+        const MAX_AUTO_POLLS = 12;
+        const AUTO_POLL_MS = 25000;
+        const budgetSummary = () => {
+            const b = dbBudget || state?.budget_summary;
+            if (b && b.limit_paise != null) {
+                return {
+                    limit: b.limit_paise / 100,
+                    paid: (b.paid_paise || 0) / 100,
+                    reserved: (b.reserved_paise || 0) / 100,
+                    processing: (b.processing_paise || 0) / 100,
+                    available: (b.available_paise || 0) / 100,
+                    approval_threshold: (b.approval_threshold_paise ?? state?.approval_threshold_paise ?? 550000) / 100,
+                    reserve_target: (b.reserve_target_paise ?? state?.reserve_target_paise ?? 300000) / 100,
+                };
+            }
+            const lim = state?.limit ?? 0;
+            const pd = state?.ledger?.reduce((n, r) => n + r.amount, 0) ?? 0;
+            return { limit: lim, paid: pd, reserved: 0, processing: 0, available: lim - pd, approval_threshold: state?.approval_threshold ?? 5500, reserve_target: state?.reserve_target ?? 3000 };
+        };
+        const spent = () => budgetSummary().paid;
+        const approvalThreshold = () => budgetSummary().approval_threshold;
+        const reserveTarget = () => budgetSummary().reserve_target;
+
+        async function request(url, body, headers = {}) {
+            let response = await fetch(url, { method: 'POST', headers: { ...headers, 'X-Demo': 'local' }, body });
+            if (response.status >= 500) throw new Error('Server error. Check the Python terminal for the traceback.');
+            let data = await response.json();
+            if (!response.ok) throw new Error(data.detail || 'Request failed');
+            return data;
+        }
+        async function api(url, method = 'GET', payload = null) {
+            let opts = { method, headers: { 'X-Demo': 'local' } };
+            if (payload !== null) {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(payload);
+            }
+            let response = await fetch(url, opts);
+            if (response.status >= 500) throw new Error('Server error. Check the Python terminal for the traceback.');
+            let data = await response.json();
+            if (!response.ok) {
+                const detail = Array.isArray(data.detail) ? data.detail.map(x => x.msg || x).join('; ') : (data.detail || 'Request failed');
+                throw new Error(detail);
+            }
+            return data;
+        }
+        async function refreshSideData() {
+            const reqId = ++sideSeq;
+            try {
+                const [metaData, supData, budData, grnData, appData, payData, logData] = await Promise.all([
+                    api('/api/meta'),
+                    api('/api/suppliers?include_demo=true'),
+                    api('/api/budget'),
+                    api('/api/goods-received?include_demo=true'),
+                    api('/api/approvals?include_demo=true'),
+                    api('/api/payments?include_demo=true'),
+                    api('/api/audit-logs?include_demo=true&limit=120')
+                ]);
+                if (reqId !== sideSeq) return; // Discard stale overlapping response.
+                meta = metaData || meta;
+                dbSuppliers = supData.suppliers || [];
+                dbBudget = budData.budget || null;
+                dbGoodsReceived = grnData.goods_received || [];
+                dbApprovals = appData.approvals || [];
+                dbPayments = payData.payments || [];
+                dbAuditLogs = logData.audit_logs || [];
+                const badgeEl = document.querySelector('.test');
+                if (badgeEl) {
+                    if (meta.payment_provider === 'RAZORPAYX_TEST' && meta.razorpay_test_configured) {
+                        badgeEl.textContent = 'RazorpayX Test Mode · Test payouts';
+                    } else {
+                        badgeEl.textContent = 'Test mode · Simulated payments';
+                    }
+                }
+                scheduleProcessingPoll();
+            } catch (e) { console.warn('Could not refresh auxiliary DB data:', e); }
+        }
+        function scheduleProcessingPoll() {
+            const targets = dbPayments.filter(p => p.provider === 'RAZORPAYX_TEST' && p.status === 'processing' && p.razorpay_payout_id);
+            if (!targets.length || pollCount >= MAX_AUTO_POLLS) {
+                if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+                return;
+            }
+            if (pollTimer) return;
+            pollTimer = setTimeout(async () => {
+                pollTimer = null;
+                if (pollingBusy || busy) { scheduleProcessingPoll(); return; }
+                pollingBusy = true;
+                pollCount += 1;
+                try {
+                    const active = dbPayments.filter(p => p.provider === 'RAZORPAYX_TEST' && p.status === 'processing' && p.razorpay_payout_id);
+                    for (const p of active) {
+                        try {
+                            await api('/api/payments/' + p.id + '/reconcile', 'POST', {});
+                        } catch (err) {
+                            console.warn('Auto-reconcile deferred for payment #' + p.id + ':', err.message);
+                        }
+                    }
+                    await update('get', {}, tab);
+                } finally {
+                    pollingBusy = false;
+                    scheduleProcessingPoll();
+                }
+            }, AUTO_POLL_MS);
+        }
+        async function update(op, options = {}, target = tab) {
+            if (busy) return false;
+            busy = true;
+            try {
+                let data = await request('/desk', JSON.stringify({ op, version: state?.version, ...options }), { 'Content-Type': 'application/json' });
+                ({ state, orders, week, cloud, ocr } = data);
+                await refreshSideData();
+                tab = target; busy = false; render(); return true;
+            } catch (e) { $('notice').textContent = e.message; alert(e.message); return false; } finally { busy = false; }
+        }
+        function openModal(title, html, wide = false) {
+            $('reviewTitle').textContent = title;
+            $('modal').classList.toggle('wide', wide);
+            $('details').innerHTML = html;
+            $('modal').showModal();
+        }
+        function vBadge(status) {
+            const s = String(status || 'unverified');
+            const labelMap = {
+                verified: 'Verified', pending_verification: 'Pending confirmation', unverified: 'Unverified', rejected: 'Rejected',
+                'Fully Received': 'Fully Received', 'Partially Received': 'Partially Received', 'Not Received': 'Not Received', 'Rejected': 'Rejected'
+            };
+            const cls = s === 'verified' ? 'v-verified'
+                : s === 'pending_verification' ? 'v-pending'
+                : s === 'rejected' || s === 'Rejected' ? 'v-rejected'
+                : s === 'Fully Received' ? 'v-fully'
+                : s === 'Partially Received' ? 'v-partially'
+                : s === 'Not Received' ? 'v-not'
+                : 'v-unverified';
+            return '<span class="vbadge ' + cls + '">' + esc(labelMap[s] || s) + '</span>';
+        }
+        const table = (titles, rows, cls = '') => '<div class="scroll"><table class="' + cls + '"><thead><tr>' + titles.map(t => '<th>' + t + '</th>').join('') + '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(v => '<td>' + v + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        const unitOptionsHtml = (selected = 'Kilogram') => meta.unit_options.map(u => '<option value="' + esc(u) + '" ' + (u === selected ? 'selected' : '') + '>' + esc(u) + '</option>').join('');
+
+        async function resetWeek() {
+            if (confirm('Clear synthetic demo invoices, simulated payouts and manual scores? User-created and migrated records are preserved.')) {
+                filter = 'All'; query = '';
+                if (await update('reset', {}, 0)) {
+                    $('notice').textContent = state.rows.length ? 'Demo records cleared. ' + state.rows.length + ' existing user or migrated invoice(s) preserved.' : '';
+                }
+            }
+        }
+        async function runWeek() {
+            filter = 'All'; query = '';
+            if (await update('week', {}, 0)) $('notice').textContent = 'Eight bills checked. INV-005 requires approval.';
+        }
+        async function decide(i, approve) {
+            if (await update(approve ? 'approve' : 'reject', { i })) { $('modal').close(); $('notice').textContent = state.rows[i].reason; }
+        }
+        async function reevaluateInvoice(dbId, idx) {
+            try {
+                const res = await api('/api/invoices/' + dbId + '/re-evaluate', 'POST', {});
+                await update('get', {}, tab);
+                $('notice').textContent = res.invoice.reason;
+                details(idx);
+            } catch (e) { $('notice').textContent = e.message; alert(e.message); }
+        }
+        function download() {
+            let csv = [['Time', 'Day', 'Invoice', 'INR', 'Decision', 'Reason'], ...state.log].map(row => row.map(v => '"' + String(v).replace(/^[\s]*[=+@-]/, "'$&").replaceAll('"', '""') + '"').join(',')).join('\r\n');
+            let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv' })); a.download = 'decisions.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        // ---------------- SUPPLIERS (TAB 6) ----------------
+        function suppliersView() {
+            const rows = dbSuppliers.map(s => [
+                esc(s.supplier_code || ('SUP-' + String(s.id).padStart(4, '0'))),
+                '<b>' + esc(s.name) + '</b>' + (s.is_demo ? '<small>Synthetic demo</small>' : ''),
+                esc(s.contact_name || '—'),
+                esc(s.phone || '—'),
+                esc(s.primary_account_ref || '—'),
+                vBadge(s.primary_account_verification_status || s.verification_status),
+                s.order_count,
+                '<div class="flex" style="gap:8px;justify-content:flex-end">'
+                + '<button class="link" onclick="viewSupplier(' + s.id + ')">View</button>'
+                + '<button class="link" onclick="editSupplier(' + s.id + ')">Edit</button></div>'
+            ]);
+            const formHtml = showSupplierForm ? `<div class="panel">
+                <div class="row"><h3>Add new supplier</h3><button onclick="showSupplierForm=false;render()">Cancel</button></div>
+                <p class="help">New suppliers and payment accounts start as <b>Unverified</b>. Complete independent verification and owner confirmation before payments can proceed.</p>
+                <form onsubmit="submitNewSupplier(event)">
+                    <div class="form-grid">
+                        <div class="field"><label for="supCode">Supplier ID (auto-generated)</label><input id="supCode" value="${esc(meta.next_supplier_code)}" readonly></div>
+                        <div class="field"><label for="supName">Business Name *</label><input id="supName" required maxlength="120"></div>
+                        <div class="field"><label for="supContact">Contact Person Name</label><input id="supContact" maxlength="120"></div>
+                        <div class="field"><label for="supPhone">Mobile Number</label><input id="supPhone" type="tel" maxlength="32"></div>
+                        <div class="field"><label for="supEmail">Email Address (optional)</label><input id="supEmail" type="email" maxlength="120"></div>
+                        <div class="field"><label for="supAccRef">Payment Account Reference *</label><input id="supAccRef" required maxlength="64" aria-describedby="supAccHelp"><span id="supAccHelp" class="help">Synthetic reference only (for example TEST-2001).</span></div>
+                        <div class="field span-2"><label for="supAddress">Business Address (optional)</label><input id="supAddress" maxlength="300"></div>
+                        <div class="field"><label for="supVStatus">Verification Status</label><input id="supVStatus" value="Unverified" readonly></div>
+                    </div>
+                    <div class="flex"><button class="primary" type="submit">Save Supplier</button><button type="button" onclick="showSupplierForm=false;render()">Cancel</button></div>
+                </form>
+            </div>` : '';
+            return `<div class="row"><p class="muted">Manage registered suppliers, contact records, and explicit payment account verification.</p><button class="primary" onclick="showSupplierForm=!showSupplierForm;render()">${showSupplierForm ? 'Close form' : '+ Add Supplier'}</button></div>`
+                + formHtml
+                + (rows.length ? table(['Supplier ID', 'Business Name', 'Contact Person', 'Mobile', 'Payment Account', 'Verification', 'POs', ''], rows) : '<div class="empty"><h2>No suppliers</h2><p>Add a supplier to start creating purchase orders.</p></div>');
+        }
+        async function submitNewSupplier(e) {
+            e.preventDefault();
+            try {
+                const payload = {
+                    name: $('supName').value.trim(),
+                    contact_name: $('supContact').value.trim() || null,
+                    phone: $('supPhone').value.trim() || null,
+                    email: $('supEmail').value.trim() || null,
+                    address: $('supAddress').value.trim() || null,
+                    account_ref: $('supAccRef').value.trim() || null,
+                    is_demo: false
+                };
+                const res = await api('/api/suppliers', 'POST', payload);
+                showSupplierForm = false;
+                await update('get', {}, 6);
+                $('notice').textContent = 'Supplier ' + res.supplier.supplier_code + ' (' + res.supplier.name + ') created as Unverified.';
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+        async function viewSupplier(id) {
+            try {
+                const { supplier: s, accounts } = await api('/api/suppliers/' + id);
+                const accRows = accounts.map(a => {
+                    let actions = '';
+                    if (a.verification_status === 'unverified' || a.verification_status === 'rejected') {
+                        actions = '<button onclick="runIndVerify(' + s.id + ',' + a.id + ')">Verify independently</button>';
+                    } else if (a.verification_status === 'pending_verification') {
+                        actions = '<div class="flex" style="gap:6px"><button class="primary" onclick="confirmOwnerAcc(' + s.id + ',' + a.id + ')">Owner confirm</button><button onclick="rejectAcc(' + s.id + ',' + a.id + ')">Reject</button></div>';
+                    } else {
+                        const rzpInfo = a.razorpay_fund_account_id
+                            ? `<small>RazorpayX: <b>${esc(a.razorpay_fund_account_id)}</b> (${esc(a.razorpay_mapping_status)})</small><small>${esc(a.razorpay_beneficiary_masked || '')}</small>`
+                            : '<small>RazorpayX: unlinked</small>';
+                        const rzpBtn = a.razorpay_fund_account_id
+                            ? '<button onclick="unlinkRazorpay(' + s.id + ',' + a.id + ')">Unlink RazorpayX</button>'
+                            : '<button class="primary" onclick="linkRazorpay(' + s.id + ',' + a.id + ')">Link RazorpayX</button>';
+                        actions = '<div class="flex" style="gap:6px;flex-direction:column;align-items:flex-end">' + rzpInfo + rzpBtn + '</div>';
+                    }
+                    return [
+                        '<b>' + esc(a.account_ref) + '</b>' + (a.independent_check_ref ? '<small>Check: ' + esc(a.independent_check_ref) + '</small>' : ''),
+                        vBadge(a.verification_status),
+                        a.is_trusted ? 'Yes' : 'No',
+                        actions
+                    ];
+                });
+                const html = `<div class="info-kv">
+                    <div><small>Supplier ID</small><b>${esc(s.supplier_code || ('SUP-' + String(s.id).padStart(4, '0')))}</b></div>
+                    <div><small>Verification Status</small>${vBadge(s.verification_status)}</div>
+                    <div><small>Business Name</small><b>${esc(s.name)}</b></div>
+                    <div><small>Status</small>${esc(s.status)}</div>
+                    <div><small>Contact Person</small>${esc(s.contact_name || '—')}</div>
+                    <div><small>Mobile Number</small>${esc(s.phone || '—')}</div>
+                    <div><small>Email Address</small>${esc(s.email || '—')}</div>
+                    <div><small>Business Address</small>${esc(s.address || '—')}</div>
+                </div>
+                <h3>Payment accounts & verification</h3>
+                <p class="help">Two-step control: (1) simulated independent verification, (2) explicit owner confirmation. Uploaded invoices never modify trusted accounts.</p>
+                ${accRows.length ? table(['Account Ref', 'Verification', 'Trusted', 'Action'], accRows) : '<p class="muted">No payment accounts registered.</p>'}
+                <details><summary>Add another synthetic payment account</summary>
+                    <form class="form-grid cols-2" onsubmit="addSupplierAccount(event, ${s.id})">
+                        <div class="field"><label for="newAccRef">Payment Account Reference *</label><input id="newAccRef" required maxlength="64"></div>
+                        <div class="field"><label for="newAccLabel">Account Label</label><input id="newAccLabel" value="Secondary synthetic account" maxlength="120"></div>
+                        <div class="span-all"><button type="submit">Add Unverified Account</button></div>
+                    </form>
+                </details>
+                <div class="buttons flex"><button onclick="editSupplier(${s.id})">Edit Supplier</button><button onclick="$('modal').close()">Close</button></div>`;
+                openModal(s.name, html, true);
+            } catch (err) { alert(err.message); }
+        }
+        async function editSupplier(id) {
+            try {
+                const { supplier: s } = await api('/api/suppliers/' + id);
+                const html = `<form onsubmit="saveSupplierEdit(event, ${s.id})">
+                    <div class="form-grid cols-2">
+                        <div class="field"><label>Supplier ID</label><input value="${esc(s.supplier_code || ('SUP-' + String(s.id).padStart(4, '0')))}" readonly></div>
+                        <div class="field"><label for="esStatus">Record Status</label><select id="esStatus"><option value="active" ${s.status === 'active' ? 'selected' : ''}>active</option><option value="inactive" ${s.status === 'inactive' ? 'selected' : ''}>inactive</option><option value="suspended" ${s.status === 'suspended' ? 'selected' : ''}>suspended</option></select></div>
+                        <div class="field span-all"><label for="esName">Business Name *</label><input id="esName" value="${esc(s.name)}" required maxlength="120"></div>
+                        <div class="field"><label for="esContact">Contact Person Name</label><input id="esContact" value="${esc(s.contact_name || '')}" maxlength="120"></div>
+                        <div class="field"><label for="esPhone">Mobile Number</label><input id="esPhone" value="${esc(s.phone || '')}" maxlength="32"></div>
+                        <div class="field span-all"><label for="esEmail">Email Address (optional)</label><input id="esEmail" type="email" value="${esc(s.email || '')}" maxlength="120"></div>
+                        <div class="field span-all"><label for="esAddress">Business Address (optional)</label><input id="esAddress" value="${esc(s.address || '')}" maxlength="300"></div>
+                    </div>
+                    <div class="buttons flex"><button class="primary" type="submit">Save Changes</button><button type="button" onclick="$('modal').close()">Cancel</button></div>
+                </form>`;
+                openModal('Edit supplier', html, true);
+            } catch (err) { alert(err.message); }
+        }
+        async function saveSupplierEdit(e, id) {
+            e.preventDefault();
+            try {
+                await api('/api/suppliers/' + id, 'PUT', {
+                    name: $('esName').value.trim(),
+                    contact_name: $('esContact').value.trim() || null,
+                    phone: $('esPhone').value.trim() || null,
+                    email: $('esEmail').value.trim() || null,
+                    address: $('esAddress').value.trim() || null,
+                    status: $('esStatus').value
+                });
+                $('modal').close();
+                await update('get', {}, 6);
+                $('notice').textContent = 'Supplier details updated.';
+            } catch (err) { alert(err.message); }
+        }
+        async function addSupplierAccount(e, supId) {
+            e.preventDefault();
+            try {
+                await api('/api/suppliers/' + supId + '/accounts', 'POST', {
+                    account_ref: $('newAccRef').value.trim(),
+                    account_label: $('newAccLabel').value.trim() || null,
+                    is_demo: false
+                });
+                await update('get', {}, 6);
+                viewSupplier(supId);
+            } catch (err) { alert(err.message); }
+        }
+        async function runIndVerify(supId, accId) {
+            if (!confirm('Run simulated independent verification check (out-of-band callback)?')) return;
+            try {
+                await api('/api/suppliers/' + supId + '/accounts/' + accId + '/verify-independent', 'POST', {
+                    note: 'Simulated out-of-band phone callback verification passed.'
+                });
+                await update('get', {}, 6);
+                viewSupplier(supId);
+                $('notice').textContent = 'Independent verification completed. Owner confirmation is now required.';
+            } catch (err) { alert(err.message); }
+        }
+        async function confirmOwnerAcc(supId, accId) {
+            if (!confirm('As the shop owner, confirm that this independently verified synthetic account should be marked TRUSTED for payments?')) return;
+            try {
+                await api('/api/suppliers/' + supId + '/accounts/' + accId + '/confirm-owner', 'POST', {
+                    confirmed: true, make_primary: true, note: 'Owner confirmed after independent verification.'
+                });
+                await update('get', {}, 6);
+                viewSupplier(supId);
+                $('notice').textContent = 'Supplier payment account verified and marked trusted.';
+            } catch (err) { alert(err.message); }
+        }
+        async function rejectAcc(supId, accId) {
+            try {
+                await api('/api/suppliers/' + supId + '/accounts/' + accId + '/reject-verification', 'POST', {
+                    confirmed: false, note: 'Owner rejected account verification.'
+                });
+                await update('get', {}, 6);
+                viewSupplier(supId);
+            } catch (err) { alert(err.message); }
+        }
+        async function linkRazorpay(supId, accId) {
+            const contactId = prompt('Enter existing RazorpayX Test Contact ID (e.g. cont_...):');
+            if (!contactId || !contactId.trim()) return;
+            const faId = prompt('Enter existing RazorpayX Test Fund Account ID belonging to that contact (e.g. fa_...):');
+            if (!faId || !faId.trim()) return;
+            if (!confirm('Owner confirmation: Verify via RazorpayX API that contact "' + contactId.trim() + '" and fund account "' + faId.trim() + '" are active and link them to this trusted supplier account?')) return;
+            try {
+                const res = await api('/api/suppliers/' + supId + '/accounts/' + accId + '/link-razorpay', 'POST', {
+                    contact_id: contactId.trim(),
+                    fund_account_id: faId.trim(),
+                    owner_confirmed: true
+                });
+                await update('get', {}, 6);
+                viewSupplier(supId);
+                $('notice').textContent = 'Linked & verified RazorpayX beneficiary: ' + (res.razorpay?.masked_summary || faId.trim());
+            } catch (err) { alert(err.message); }
+        }
+        async function unlinkRazorpay(supId, accId) {
+            if (!confirm('Unlink this RazorpayX Test Mode mapping? Payouts will be held until re-linked and verified.')) return;
+            try {
+                await api('/api/suppliers/' + supId + '/accounts/' + accId + '/unlink-razorpay', 'POST', {});
+                await update('get', {}, 6);
+                viewSupplier(supId);
+            } catch (err) { alert(err.message); }
+        }
+
+        // ---------------- MULTI-PRODUCT PURCHASE ORDERS (TAB 2) ----------------
+        function resetPoDraft() {
+            poDraftItems = [{ item_name: '', description: '', quantity: '1', unit: 'Kilogram', unit_price: '' }];
+        }
+        function addPoItemRow() {
+            poDraftItems.push({ item_name: '', description: '', quantity: '1', unit: 'Kilogram', unit_price: '' });
+            renderPoItemsTable();
+        }
+        function removePoItemRow(idx) {
+            if (poDraftItems.length <= 1) return alert('A purchase order must contain at least one product.');
+            poDraftItems.splice(idx, 1);
+            renderPoItemsTable();
+        }
+        function updatePoDraftField(idx, field, val) {
+            poDraftItems[idx][field] = val;
+            recalcPoTotals();
+        }
+        function recalcPoTotals() {
+            let grandPaise = 0;
+            poDraftItems.forEach((it, idx) => {
+                const lp = calcLinePaise(it.quantity, it.unit_price);
+                grandPaise += lp;
+                const el = $('poLineTotal_' + idx);
+                if (el) el.textContent = moneyPaise(lp);
+            });
+            const gt = $('poGrandTotal');
+            if (gt) gt.textContent = moneyPaise(grandPaise);
+        }
+        function renderPoItemsTable() {
+            const box = $('poItemsBox');
+            if (!box) return;
+            const rows = poDraftItems.map((it, idx) => [
+                String(idx + 1),
+                '<input value="' + esc(it.item_name) + '" oninput="updatePoDraftField(' + idx + ',\'item_name\',this.value)" required aria-label="Product name row ' + (idx + 1) + '">',
+                '<input value="' + esc(it.description) + '" oninput="updatePoDraftField(' + idx + ',\'description\',this.value)" aria-label="Product description row ' + (idx + 1) + '">',
+                '<input type="number" min="0.0001" step="any" value="' + esc(it.quantity) + '" oninput="updatePoDraftField(' + idx + ',\'quantity\',this.value)" required aria-label="Quantity row ' + (idx + 1) + '">',
+                '<select onchange="updatePoDraftField(' + idx + ',\'unit\',this.value)" aria-label="Unit row ' + (idx + 1) + '">' + unitOptionsHtml(it.unit) + '</select>',
+                '<input type="number" min="0" step="0.01" value="' + esc(it.unit_price) + '" oninput="updatePoDraftField(' + idx + ',\'unit_price\',this.value)" required aria-label="Unit price row ' + (idx + 1) + '">',
+                '<span class="num" id="poLineTotal_' + idx + '"><b>' + moneyPaise(calcLinePaise(it.quantity, it.unit_price)) + '</b></span>',
+                '<button type="button" class="link" onclick="removePoItemRow(' + idx + ')">Remove</button>'
+            ]);
+            box.innerHTML = table(['#', 'Product Name *', 'Description', 'Quantity *', 'Unit *', 'Unit Price (₹) *', 'Line Total', ''], rows, 'item-table');
+            recalcPoTotals();
+        }
+        function purchaseOrdersView() {
+            const supOpts = dbSuppliers.filter(s => s.primary_account_id).map(s => '<option value="' + s.id + '">' + esc(s.name) + ' · ' + esc(s.primary_account_ref) + ' (' + esc(s.primary_account_verification_status || s.verification_status) + ')</option>').join('');
+            const poRows = orders.map(o => [
+                '<b>' + esc(o.po) + '</b>',
+                esc(o.supplier) + '<small>' + esc(o.account) + (o.account_is_trusted ? '' : ' · Unverified') + '</small>',
+                esc(o.order_date || '—'),
+                o.item_count || 0,
+                vBadge(o.delivery_status || 'Not Received'),
+                '<b>' + money(o.amount) + '</b>',
+                esc(o.settlement),
+                '<button class="link" onclick="viewPurchaseOrder(' + o.id + ')">View PO</button>'
+            ]);
+            const formHtml = showPoForm ? `<div class="panel">
+                <div class="row"><h3>Create Purchase Order</h3><button onclick="showPoForm=false;render()">Cancel</button></div>
+                <p class="help">All line totals and the grand total are recalculated independently on the backend using exact decimal arithmetic and stored as integer paise. Creating a PO never auto-creates a goods receipt.</p>
+                <form onsubmit="submitNewPurchaseOrder(event)">
+                    <div class="form-grid">
+                        <div class="field"><label for="poNum">PO Number (auto-generated)</label><input id="poNum" value="${esc(meta.next_po_number)}" required maxlength="40"></div>
+                        <div class="field"><label for="poSup">Supplier *</label><select id="poSup" required>${supOpts || '<option value="">Add a supplier with account first</option>'}</select></div>
+                        <div class="field"><label for="poOrderDate">Order Date *</label><input id="poOrderDate" type="date" value="${esc(meta.today)}" required></div>
+                        <div class="field"><label for="poExpDate">Expected Delivery Date</label><input id="poExpDate" type="date"></div>
+                        <div class="field span-2"><label for="poNotes">Notes (optional)</label><input id="poNotes" maxlength="500"></div>
+                    </div>
+                    <div class="row" style="margin-top:16px"><h3>Order Products</h3><button type="button" onclick="addPoItemRow()">+ Add Product</button></div>
+                    <div id="poItemsBox"></div>
+                    <div class="grand-box"><span class="muted">Grand Total (read-only)</span><b id="poGrandTotal">₹0</b></div>
+                    <div class="flex"><button class="primary" type="submit">Save Purchase Order</button><button type="button" onclick="showPoForm=false;render()">Cancel</button></div>
+                </form>
+            </div>` : '';
+            return `<div class="row"><p class="muted">Each purchase order can be settled once, after trusted verification and matching checks pass.</p><button class="primary" onclick="showPoForm=!showPoForm;if(showPoForm&&!poDraftItems.length)resetPoDraft();render()">${showPoForm ? 'Close form' : '+ New Purchase Order'}</button></div>`
+                + formHtml
+                + (poRows.length ? table(['PO Number', 'Supplier', 'Order Date', 'Items', 'Delivery', 'Total', 'Settlement', ''], poRows) : '<div class="empty"><h2>No purchase orders</h2><p>Create a multi-product purchase order to get started.</p></div>');
+        }
+        async function submitNewPurchaseOrder(e) {
+            e.preventDefault();
+            try {
+                const items = poDraftItems.map((it, idx) => {
+                    const name = (it.item_name || '').trim();
+                    const qty = Number(it.quantity);
+                    const unitPricePaise = toPaise(it.unit_price);
+                    if (!name) throw new Error('Enter a product name on row ' + (idx + 1) + '.');
+                    if (!Number.isFinite(qty) || qty <= 0) throw new Error('Enter a positive quantity on row ' + (idx + 1) + '.');
+                    if (!Number.isFinite(Number(it.unit_price)) || Number(it.unit_price) < 0) throw new Error('Enter a valid unit price on row ' + (idx + 1) + '.');
+                    return {
+                        line_no: idx + 1,
+                        item_name: name,
+                        description: (it.description || '').trim() || null,
+                        quantity: qty,
+                        unit: it.unit,
+                        unit_price_paise: unitPricePaise,
+                        line_total_paise: calcLinePaise(qty, it.unit_price),
+                        is_demo: false
+                    };
+                });
+                const totalPaise = items.reduce((n, x) => n + x.line_total_paise, 0);
+                if (totalPaise <= 0) throw new Error('Purchase order grand total must be greater than zero.');
+                const res = await api('/api/purchase-orders', 'POST', {
+                    po_number: $('poNum').value.trim(),
+                    supplier_id: Number($('poSup').value),
+                    order_date: $('poOrderDate').value || null,
+                    expected_date: $('poExpDate').value || null,
+                    notes: $('poNotes').value.trim() || null,
+                    total_paise: totalPaise,
+                    items,
+                    is_demo: false
+                });
+                showPoForm = false;
+                resetPoDraft();
+                await update('get', {}, 2);
+                $('notice').textContent = 'Purchase order ' + res.purchase_order.po_number + ' saved with ' + items.length + ' product(s) totaling ' + moneyPaise(totalPaise) + '.';
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+        async function viewPurchaseOrder(poId) {
+            try {
+                const { purchase_order: po, items, delivery_status, goods_received } = await api('/api/purchase-orders/' + poId);
+                const itemRows = items.map(it => [
+                    it.line_no,
+                    '<b>' + esc(it.item_name) + '</b>' + (it.description ? '<small>' + esc(it.description) + '</small>' : ''),
+                    fmtQty(it.quantity ?? it.ordered_qty) + ' ' + esc(it.unit),
+                    moneyPaise(it.unit_price_paise),
+                    '<b>' + moneyPaise(it.line_total_paise) + '</b>',
+                    fmtQty(it.previously_accepted_qty),
+                    fmtQty(it.remaining_qty),
+                    vBadge(it.delivery_status)
+                ]);
+                const grnRows = goods_received.map(g => [
+                    esc(g.grn_number) + (g.is_legacy_incomplete ? '<small>Legacy (no item breakdown)</small>' : ''),
+                    esc(g.delivery_date || (g.received_at || '').slice(0, 10)),
+                    fmtQty(g.received_qty),
+                    vBadge(g.overall_status || g.condition)
+                ]);
+                const html = `<div class="info-kv">
+                    <div><small>PO Number</small><b>${esc(po.po_number)}</b></div>
+                    <div><small>Grand Total</small><b>${moneyPaise(po.total_paise)}</b></div>
+                    <div><small>Supplier</small><b>${esc(po.supplier)}</b> (${esc(po.supplier_code || '')})</div>
+                    <div><small>Payment Account</small>${esc(po.account)} · ${vBadge(po.account_verification_status)}</div>
+                    <div><small>Order Date</small>${esc(po.order_date || '—')}</div>
+                    <div><small>Expected Delivery</small>${esc(po.expected_date || '—')}</div>
+                    <div><small>Delivery Status</small>${vBadge(delivery_status)}</div>
+                    <div><small>Settlement</small>${esc(po.settlement)}</div>
+                </div>
+                ${po.notes ? '<p class="muted">Notes: ' + esc(po.notes) + '</p>' : ''}
+                <h3>Products (${items.length})</h3>
+                ${itemRows.length ? table(['#', 'Product', 'Ordered', 'Unit Price', 'Line Total', 'Accepted', 'Remaining', 'Status'], itemRows) : '<p class="muted">No products recorded.</p>'}
+                <h3>Goods received history (${goods_received.length})</h3>
+                ${grnRows.length ? table(['GRN', 'Date', 'Total Qty', 'Status'], grnRows) : '<p class="muted">No goods received yet for this purchase order.</p>'}
+                <div class="buttons flex"><button onclick="$('modal').close();showGrnForm=true;go(7);setTimeout(()=>selectGrnPo(${po.id}),20)">Record Goods Received</button><button onclick="$('modal').close()">Close</button></div>`;
+                openModal('Purchase order ' + po.po_number, html, true);
+            } catch (err) { alert(err.message); }
+        }
+
+        // ---------------- GOODS RECEIVED NOTE (TAB 7) ----------------
+        async function selectGrnPo(poId) {
+            if (!poId) { grnDraft = { poId: null, data: null }; renderGrnItemsBox(); return; }
+            try {
+                const data = await api('/api/purchase-orders/' + poId + '/receipt-status');
+                grnDraft = { poId: Number(poId), data };
+                if ($('grnPo')) $('grnPo').value = String(poId);
+                if ($('grnSup')) $('grnSup').value = data.purchase_order.supplier;
+                if ($('grnNum')) $('grnNum').value = data.next_grn_number;
+                renderGrnItemsBox();
+            } catch (err) { alert(err.message); }
+        }
+        function calcGrnRow(idx) {
+            if (!grnDraft.data) return;
+            const it = grnDraft.data.items[idx];
+            const rec = Number($('grnRec_' + idx)?.value || 0);
+            const dam = Number($('grnDam_' + idx)?.value || 0);
+            const errEl = $('grnErr');
+            let msg = '';
+            if (rec < 0 || dam < 0) msg = 'Quantities cannot be negative.';
+            else if (dam > rec) msg = 'Damaged/rejected quantity cannot exceed received quantity for ' + it.item_name + '.';
+            const acc = Math.max(0, rec - dam);
+            if ($('grnAcc_' + idx)) $('grnAcc_' + idx).textContent = fmtQty(acc);
+            const totalAcc = it.previously_accepted_qty + acc;
+            const totalDam = it.previously_damaged_qty + dam;
+            let st = 'Not Received';
+            if (totalAcc > it.ordered_qty + 1e-6) {
+                msg = 'Cumulative accepted quantity exceeds ordered quantity for ' + it.item_name + '.';
+                st = 'Rejected';
+            } else if (totalAcc >= it.ordered_qty - 1e-6 && it.ordered_qty > 0) st = 'Fully Received';
+            else if (totalAcc > 0) st = 'Partially Received';
+            else if (totalDam > 0) st = 'Rejected';
+            if ($('grnSt_' + idx)) $('grnSt_' + idx).innerHTML = vBadge(st);
+            if (errEl) errEl.textContent = msg;
+        }
+        function renderGrnItemsBox() {
+            const box = $('grnItemsBox');
+            if (!box) return;
+            if (!grnDraft.data) { box.innerHTML = '<p class="muted">Select a purchase order above to load its products from SQLite.</p>'; return; }
+            const rows = grnDraft.data.items.map((it, idx) => [
+                '<b>' + esc(it.item_name) + '</b>',
+                fmtQty(it.ordered_qty),
+                esc(it.unit),
+                fmtQty(it.previously_received_qty),
+                fmtQty(it.remaining_qty),
+                '<input id="grnRec_' + idx + '" type="number" min="0" step="any" value="' + (it.remaining_qty > 0 ? esc(fmtQty(it.remaining_qty)) : '0') + '" oninput="calcGrnRow(' + idx + ')" aria-label="Received qty ' + esc(it.item_name) + '">',
+                '<input id="grnDam_' + idx + '" type="number" min="0" step="any" value="0" oninput="calcGrnRow(' + idx + ')" aria-label="Damaged qty ' + esc(it.item_name) + '">',
+                '<b id="grnAcc_' + idx + '">' + fmtQty(it.remaining_qty) + '</b>',
+                '<span id="grnSt_' + idx + '">' + vBadge(it.delivery_status) + '</span>'
+            ]);
+            box.innerHTML = table(['Product', 'Ordered', 'Unit', 'Prev. Recv', 'Remaining', 'Currently Recv *', 'Damaged / Rej', 'Accepted', 'Status'], rows, 'item-table') + '<div id="grnErr" class="err"></div>';
+            grnDraft.data.items.forEach((_, idx) => calcGrnRow(idx));
+        }
+        function goodsReceivedView() {
+            const poOpts = orders.map(o => '<option value="' + o.id + '" ' + (grnDraft.poId === o.id ? 'selected' : '') + '>' + esc(o.po) + ' · ' + esc(o.supplier) + ' (' + esc(o.delivery_status || 'Not Received') + ')</option>').join('');
+            const grnRows = dbGoodsReceived.map(g => [
+                '<b>' + esc(g.grn_number) + '</b>' + (g.is_legacy_incomplete ? '<small>Legacy (no item link)</small>' : ''),
+                esc(g.po_number),
+                esc(g.supplier_name),
+                esc(g.delivery_date || (g.received_at || '').slice(0, 10)),
+                g.items?.length ? g.items.map(i => esc(i.item_name) + ': ' + fmtQty(i.accepted_qty) + ' ' + esc(i.unit)).join(', ') : (fmtQty(g.received_qty) + ' (unlinked)'),
+                vBadge(g.overall_status || g.condition)
+            ]);
+            const formHtml = showGrnForm ? `<div class="panel">
+                <div class="row"><h3>Record Goods Received Note (GRN)</h3><button onclick="showGrnForm=false;render()">Cancel</button></div>
+                <p class="help">Confirm actual delivered quantities per product. Supports multiple partial deliveries against the same purchase order.</p>
+                <form onsubmit="submitNewGrn(event)">
+                    <div class="form-grid">
+                        <div class="field"><label for="grnNum">GRN Number (auto-generated)</label><input id="grnNum" value="${esc(meta.next_grn_number)}" required maxlength="40"></div>
+                        <div class="field"><label for="grnPo">Purchase Order *</label><select id="grnPo" required onchange="selectGrnPo(this.value)"><option value="">Select purchase order...</option>${poOpts}</select></div>
+                        <div class="field"><label for="grnSup">Supplier (auto-populated)</label><input id="grnSup" value="${esc(grnDraft.data?.purchase_order?.supplier || '')}" readonly></div>
+                        <div class="field"><label for="grnDate">Delivery Date *</label><input id="grnDate" type="date" value="${esc(meta.today)}" required></div>
+                        <div class="field span-2"><label for="grnNotes">Remarks (optional)</label><input id="grnNotes" maxlength="500"></div>
+                    </div>
+                    <h3 style="margin-top:16px">Product Receipt Confirmation</h3>
+                    <div id="grnItemsBox"></div>
+                    <div class="flex" style="margin-top:14px"><button class="primary" type="submit">Confirm & Save GRN</button><button type="button" onclick="showGrnForm=false;render()">Cancel</button></div>
+                </form>
+            </div>` : '';
+            return `<div class="row"><p class="muted">Goods must be explicitly confirmed by the shopkeeper. Multiple deliveries per PO are supported.</p><button class="primary" onclick="showGrnForm=!showGrnForm;render()">${showGrnForm ? 'Close form' : '+ Record Goods Received'}</button></div>`
+                + formHtml
+                + (grnRows.length ? table(['GRN Number', 'PO Number', 'Supplier', 'Delivery Date', 'Accepted Items', 'Status'], grnRows) : '<div class="empty"><h2>No goods receipts</h2><p>Record a delivery after inspecting received goods.</p></div>');
+        }
+        async function submitNewGrn(e) {
+            e.preventDefault();
+            try {
+                if (!grnDraft.data) throw new Error('Select a purchase order first.');
+                const items = grnDraft.data.items.map((it, idx) => {
+                    const rec = Number($('grnRec_' + idx).value || 0);
+                    const dam = Number($('grnDam_' + idx).value || 0);
+                    if (rec < 0 || dam < 0) throw new Error('Quantities cannot be negative.');
+                    if (dam > rec) throw new Error('Damaged quantity cannot exceed received quantity for ' + it.item_name + '.');
+                    return { order_item_id: it.order_item_id, received_qty: rec, damaged_qty: dam };
+                });
+                const res = await api('/api/goods-received', 'POST', {
+                    purchase_order_id: grnDraft.poId,
+                    grn_number: $('grnNum').value.trim(),
+                    delivery_date: $('grnDate').value || null,
+                    notes: $('grnNotes').value.trim() || null,
+                    items,
+                    is_demo: false
+                });
+                showGrnForm = false;
+                grnDraft = { poId: null, data: null };
+                await update('get', {}, 7);
+                $('notice').textContent = 'GRN ' + res.goods_received.grn_number + ' saved. Delivery status: ' + res.po_receipt_status.overall_status + '.';
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+
+        // ---------------- APPROVALS (TAB 8) ----------------
+        function approvalsView() {
+            if (!dbApprovals.length) return '<div class="empty"><h2>No approval requests</h2><p>Valid bills above the approval threshold or breaching protected rent reserve appear here.</p></div>';
+            const reasonBadge = a => {
+                const code = a.approval_reason || 'above_threshold';
+                if (code === 'both') return '<span class="vbadge v-rejected">Threshold + Reserve</span>';
+                if (code === 'reserve_protection') return '<span class="vbadge v-pending">Reserve Protection</span>';
+                return '<span class="vbadge v-unverified">Above Threshold</span>';
+            };
+            const rows = dbApprovals.map(a => [
+                '<b>' + esc(a.invoice_number) + '</b><small>' + esc(a.po_number_raw) + '</small>',
+                esc(a.supplier_name_raw),
+                '<b>' + money(a.requested_amount) + '</b>',
+                reasonBadge(a) + (a.reserve_shortage_paise > 0 ? '<small class="diff">Shortage: ' + moneyPaise(a.reserve_shortage_paise) + '</small>' : ''),
+                esc(a.status),
+                '<div class="wrap-cell">' + esc(a.reason) + '</div>',
+                a.status === 'pending'
+                    ? '<div class="flex" style="gap:8px;justify-content:flex-end"><button class="primary" onclick="decideApproval(' + a.id + ',\'approve\',\'' + esc(a.approval_reason || 'above_threshold') + '\',' + (a.reserve_shortage_paise || 0) + ')">Approve</button><button onclick="decideApproval(' + a.id + ',\'reject\')">Reject</button></div>'
+                    : esc((a.decided_at || '').slice(0, 10))
+            ]);
+            return '<p class="muted">Mandatory safety checks cannot be bypassed by owner approval. Reserve-protected approvals require explicit shortage acknowledgement.</p>'
+                + table(['Invoice', 'Supplier', 'Amount', 'Approval Reason', 'Status', 'Details', ''], rows);
+        }
+        async function decideApproval(id, decision, reasonCode = 'above_threshold', shortagePaise = 0) {
+            let ack = false;
+            if (decision === 'approve' && (reasonCode === 'reserve_protection' || reasonCode === 'both')) {
+                const msg = 'Reserve Protection Warning: Approving this payment leaves your projected weekly budget balance '
+                    + moneyPaise(shortagePaise) + ' below your rent reserve target. Confirm you explicitly acknowledge this shortage?';
+                if (!confirm(msg)) return;
+                ack = true;
+            }
+            try {
+                const res = await api('/api/approvals/' + id + '/decide', 'POST', {
+                    decision,
+                    note: 'Decided via Approvals page.',
+                    acknowledge_reserve_override: ack
+                });
+                await update('get', {}, 8);
+                $('notice').textContent = res.invoice.reason;
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+
+        // ---------------- PAYMENTS (TAB 10) ----------------
+        function paymentsView() {
+            const provBadge = meta.payment_provider === 'RAZORPAYX_TEST' && meta.razorpay_test_configured
+                ? '<span class="method-pill">Active provider: RazorpayX Test Mode (Test only)</span>'
+                : '<span class="method-pill">Active provider: Local Simulation (Demo only)</span>';
+            if (!dbPayments.length) {
+                return `<div class="row"><p class="muted">Authoritative payment ledger & test payout tracking.</p>${provBadge}</div>`
+                    + '<div class="empty"><h2>No payments recorded</h2><p>Payments appear here when invoices pass all verification checks and execute.</p></div>';
+            }
+            const rows = dbPayments.map(p => {
+                const isExt = p.provider === 'RAZORPAYX_TEST';
+                const canReconcile = isExt && Boolean(p.razorpay_payout_id);
+                const canReceipt = p.status === 'succeeded' || p.status === 'simulated_paid';
+                const isCancelledNotDispatched = isExt && p.status === 'failed' && String(p.provider_status || '').toUpperCase() === 'CANCELLED_NOT_DISPATCHED';
+                const actions = '<div class="flex" style="gap:8px;justify-content:flex-end">'
+                    + (canReconcile ? '<button class="link" onclick="refreshPaymentStatus(' + p.id + ')">Refresh Status</button>' : '')
+                    + (canReceipt ? '<button class="link" onclick="downloadReceipt(' + p.id + ')">Download Receipt</button>' : '')
+                    + '</div>';
+                const statusTxt = p.status === 'succeeded' ? '<span class="vbadge v-verified">' + esc((p.provider_status || 'PROCESSED').toUpperCase()) + '</span>'
+                    : p.status === 'simulated_paid' ? '<span class="vbadge v-verified">SIMULATED PAID</span>'
+                    : p.status === 'processing' ? '<span class="vbadge v-pending">' + esc((p.provider_status || 'PROCESSING').toUpperCase()) + '</span>'
+                    : isCancelledNotDispatched ? '<span class="vbadge v-unverified">NOT DISPATCHED</span>'
+                    : '<span class="vbadge v-rejected">' + esc((p.provider_status || p.status).toUpperCase()) + '</span>';
+                const txId = isExt
+                    ? (p.razorpay_payout_id || (isCancelledNotDispatched ? 'Not Dispatched' : (p.reference_id || 'Pending payout ID')))
+                    : p.payment_ref;
+                const mode = p.payment_mode || (p.provider === 'RAZORPAYX_TEST' ? 'IMPS' : 'SIMULATED');
+                const provLabel = p.provider === 'RAZORPAYX_TEST' ? 'RazorpayX Test Mode' : 'Local Simulation';
+                return [
+                    '<div class="wrap-cell"><b>' + esc(txId) + '</b>' + (p.reference_id && txId !== p.reference_id ? '<small>Ref: ' + esc(p.reference_id) + '</small>' : '') + (p.transaction_reference ? '<small>UTR: ' + esc(p.transaction_reference) + '</small>' : '') + '</div>',
+                    esc(p.supplier_name),
+                    esc(p.invoice_number) + '<small>' + esc(p.po_number) + '</small>',
+                    '<b>' + money(p.amount) + '</b>',
+                    '<div class="wrap-cell">' + esc(provLabel) + '<small>' + esc(mode) + '</small></div>',
+                    '<div class="wrap-cell">' + statusTxt + (p.failure_reason ? '<small class="diff">' + esc(p.failure_reason) + '</small>' : '') + '</div>',
+                    esc((p.reconciled_at || p.updated_at || p.paid_at || '').slice(0, 19).replace('T', ' ')),
+                    actions
+                ];
+            });
+            return `<div class="row"><p class="muted">No live bank transfers. External test payouts verify status via provider API before marking Paid.</p>${provBadge}</div>`
+                + table(['Transaction ID', 'Supplier', 'Invoice / PO', 'Amount', 'Provider / Mode', 'Status', 'Timestamp (UTC)', ''], rows);
+        }
+        async function refreshPaymentStatus(paymentId) {
+            try {
+                const res = await api('/api/payments/' + paymentId + '/reconcile', 'POST', {});
+                await update('get', {}, 10);
+                $('notice').textContent = 'Reconciled payment #' + paymentId + ': ' + (res.reconciliation?.provider_status || res.payment?.status);
+            } catch (err) { alert(err.message); }
+        }
+        async function downloadReceipt(paymentId) {
+            try {
+                const resp = await fetch('/api/payments/' + paymentId + '/receipt.pdf', { headers: { 'X-Demo': 'local' } });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.detail || 'Receipt unavailable.');
+                }
+                const blob = await resp.blob();
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank', 'noopener');
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch (err) { alert(err.message); }
+        }
+
+        // ---------------- BUDGET SETTINGS (TAB 9) ----------------
+        function budgetSettingsView() {
+            const b = dbBudget || {
+                limit: state.limit, approval_threshold: approvalThreshold(), reserve_target: reserveTarget(),
+                period_start: '2026-12-28', period_end: '2027-01-03', paid: spent(), reserved: 0,
+                available: state.limit - spent(), safe_to_spend: Math.max(0, state.limit - spent() - reserveTarget()),
+                current_reserve_shortage: Math.max(0, reserveTarget() - (state.limit - spent())),
+                reserve_protection_mode: 'ADVISORY'
+            };
+            const curProv = meta.payment_provider || 'LOCAL_SIMULATION';
+            const rzpAvail = Boolean(meta.razorpay_test_configured && meta.razorpay_account_configured);
+            const curMode = b.reserve_protection_mode || 'ADVISORY';
+            const lim = Math.max(1, Number(b.limit || 0));
+            const paidPct = Math.min(100, Math.round((Number(b.paid || 0) / lim) * 100));
+            const resvPct = Math.min(100 - paidPct, Math.round((Number(b.reserved || 0) / lim) * 100));
+            const safeToSpend = Math.max(0, Number(b.available || 0) - Number(b.reserve_target || 0));
+            const shortage = Math.max(0, Number(b.reserve_target || 0) - Number(b.available || 0));
+            return `<div class="panel" style="margin-top:0">
+                <h2>Cash-Flow Protection Overview</h2>
+                <p class="help">All values reflect your <b>Projected weekly budget balance</b> from SQLite (not a live bank account balance). Safe-to-spend = max(0, Available − Rent Reserve Target).</p>
+                <div class="kpi-grid">
+                    <div class="kpi-card"><small>Weekly Spending Limit</small><b>${money(b.limit)}</b></div>
+                    <div class="kpi-card"><small>Total Paid</small><b>${money(b.paid)}</b></div>
+                    <div class="kpi-card"><small>Reserved / Processing</small><b>${money(b.reserved)}</b></div>
+                    <div class="kpi-card"><small>Projected Weekly Budget Balance</small><b>${money(b.available)}</b></div>
+                    <div class="kpi-card"><small>Rent Reserve Target</small><b>${money(b.reserve_target)}</b></div>
+                    <div class="kpi-card"><small>Safe-to-Spend Amount</small><b>${money(safeToSpend)}</b></div>
+                    <div class="kpi-card"><small>Current Reserve Shortage</small><b style="color:${shortage > 0 ? 'var(--bad)' : 'var(--good)'}">${money(shortage)}</b></div>
+                    <div class="kpi-card"><small>Reserve Protection Mode</small><b>${esc(curMode)}</b></div>
+                </div>
+                <div style="margin:10px 0 4px">
+                    <div class="cmp-labels"><small>Weekly Budget Utilization</small><small>Paid ${paidPct}% · Reserved ${resvPct}% · Available ${Math.max(0, 100 - paidPct - resvPct)}%</small></div>
+                    <div class="cmp-track" style="height:12px;display:flex">
+                        <div style="width:${paidPct}%;background:var(--accent,#1e3a8a)" title="Paid"></div>
+                        <div style="width:${resvPct}%;background:var(--warn)" title="Reserved / Processing"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>Weekly budget & reserve protection settings</h2>
+                <p class="help">All monetary settings are stored in SQLite as integer paise. Weekly limit cannot be lowered below committed spending (paid + reserved + processing).</p>
+                <form onsubmit="saveBudget(event)">
+                    <div class="form-grid">
+                        <div class="field"><label for="budLimit">Weekly Limit (₹) *</label><input id="budLimit" type="number" min="0" step="1" value="${esc(b.limit)}" required></div>
+                        <div class="field"><label for="budThresh">Owner Approval Above (₹) *</label><input id="budThresh" type="number" min="0" step="1" value="${esc(b.approval_threshold)}" required></div>
+                        <div class="field"><label for="budReserve">Rent Reserve Target (₹) *</label><input id="budReserve" type="number" min="0" step="1" value="${esc(b.reserve_target)}" required></div>
+                        <div class="field"><label for="budMode">Reserve Protection Mode *</label><select id="budMode">
+                            <option value="ADVISORY" ${curMode === 'ADVISORY' ? 'selected' : ''}>ADVISORY (Warn only, default)</option>
+                            <option value="PROTECTED" ${curMode === 'PROTECTED' ? 'selected' : ''}>PROTECTED (Require owner approval on breach)</option>
+                        </select></div>
+                        <div class="field"><label for="budStart">Period Start *</label><input id="budStart" type="date" value="${esc(b.period_start)}" required></div>
+                        <div class="field"><label for="budEnd">Period End *</label><input id="budEnd" type="date" value="${esc(b.period_end)}" required></div>
+                    </div>
+                    <button class="primary" type="submit">Save Budget Settings</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h2>Payment Provider Settings</h2>
+                <p class="help">Select between RazorpayX Test Mode and Local Simulation. <b>Live payment mode is disabled.</b></p>
+                <form class="flex" style="margin-top:12px" onsubmit="savePaymentProvider(event)">
+                    <div class="field" style="min-width:280px">
+                        <label for="payProvider">Active Payment Provider</label>
+                        <select id="payProvider">
+                            <option value="LOCAL_SIMULATION" ${curProv === 'LOCAL_SIMULATION' ? 'selected' : ''}>Local Simulation (Demo ledger only)</option>
+                            <option value="RAZORPAYX_TEST" ${curProv === 'RAZORPAYX_TEST' ? 'selected' : ''} ${rzpAvail ? '' : 'disabled'}>RazorpayX Test Mode ${rzpAvail ? '(Configured)' : '(Missing rzp_test_ / account_number)'}</option>
+                        </select>
+                    </div>
+                    <button class="primary" type="submit" style="align-self:flex-end">Save Provider</button>
+                    <button type="button" style="align-self:flex-end" onclick="testRazorpayConn()">Test RazorpayX Connection</button>
+                </form>
+                <p class="help" style="margin-top:10px">RazorpayX Test Mode status: <b>${rzpAvail ? 'Configured (rzp_test_ + account number)' : 'Not fully configured'}</b></p>
+            </div>`;
+        }
+        async function testRazorpayConn() {
+            try {
+                const res = await api('/api/settings/razorpayx/test-connection', 'POST', {});
+                alert('RazorpayX Test Mode connection OK (HTTP ' + res.http_status + '). Account number configured: ' + (res.account_number_configured ? 'Yes' : 'No'));
+            } catch (err) { alert(err.message); }
+        }
+        async function savePaymentProvider(e) {
+            e.preventDefault();
+            const prov = $('payProvider').value;
+            try {
+                await api('/api/settings/payment-provider', 'PUT', { provider: prov });
+                await update('get', {}, 9);
+                $('notice').textContent = 'Active payment provider set to ' + prov + '.';
+            } catch (err) { alert(err.message); }
+        }
+        async function saveBudget(e) {
+            e.preventDefault();
+            try {
+                await api('/api/budget', 'PUT', {
+                    limit_paise: toPaise($('budLimit').value),
+                    approval_threshold_paise: toPaise($('budThresh').value),
+                    reserve_target_paise: toPaise($('budReserve').value),
+                    reserve_protection_mode: $('budMode').value,
+                    period_start: $('budStart').value,
+                    period_end: $('budEnd').value
+                });
+                await update('get', {}, 9);
+                $('notice').textContent = 'Weekly budget settings saved to database.';
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+
+        // ---------------- NEW INVOICE: SPLIT-SCREEN + MANUAL (TAB 1) ----------------
+        let uploadState = {
+            file: null,
+            previewUrl: null,
+            mime: '',
+            docId: null,
+            page: 1,
+            pageCount: 1,
+            zoom: 1,
+            rotate: 0,
+            fullscreen: false,
+            extracted: null,
+            calculated: null,
+            method: '',
+            warnings: [],
+            uncertain: [],
+            rawText: '',
+            mode: 'upload', // 'upload' | 'manual'
+            busy: false,
+            err: ''
+        };
+        let manualInvItems = [{ item_name: '', quantity: '1', unit: 'Kilogram', unit_price: '' }];
+
+        function resetUploadState() {
+            if (uploadState.previewUrl) { try { URL.revokeObjectURL(uploadState.previewUrl); } catch { } }
+            uploadState = {
+                file: null, previewUrl: null, mime: '', docId: null, page: 1, pageCount: 1,
+                zoom: 1, rotate: 0, fullscreen: false, extracted: null, calculated: null,
+                method: '', warnings: [], uncertain: [], rawText: '', mode: uploadState.mode, busy: false, err: ''
+            };
+        }
+        function handleInvoiceFile(file) {
+            if (!file) return;
+            if (uploadState.previewUrl) { try { URL.revokeObjectURL(uploadState.previewUrl); } catch { } }
+            uploadState.file = file;
+            uploadState.mime = file.type || '';
+            uploadState.previewUrl = URL.createObjectURL(file);
+            uploadState.docId = null;
+            uploadState.page = 1;
+            uploadState.pageCount = 1;
+            uploadState.zoom = 1;
+            uploadState.rotate = 0;
+            uploadState.extracted = null;
+            uploadState.calculated = null;
+            uploadState.method = '';
+            uploadState.warnings = [];
+            uploadState.uncertain = [];
+            uploadState.rawText = '';
+            uploadState.err = '';
+            render();
+        }
+        function previewZoom(delta) {
+            uploadState.zoom = Math.max(0.5, Math.min(3, Math.round((uploadState.zoom + delta) * 10) / 10));
+            const el = $('previewImg');
+            if (el) el.style.transform = `scale(${uploadState.zoom}) rotate(${uploadState.rotate}deg)`;
+            const z = $('zoomLabel');
+            if (z) z.textContent = Math.round(uploadState.zoom * 100) + '%';
+        }
+        function previewRotate() {
+            uploadState.rotate = (uploadState.rotate + 90) % 360;
+            const el = $('previewImg');
+            if (el) el.style.transform = `scale(${uploadState.zoom}) rotate(${uploadState.rotate}deg)`;
+        }
+        function previewPage(delta) {
+            const next = uploadState.page + delta;
+            if (next < 1 || next > uploadState.pageCount) return;
+            uploadState.page = next;
+            render();
+        }
+        function previewFullscreen() {
+            uploadState.fullscreen = !uploadState.fullscreen;
+            const st = $('previewStage');
+            if (st) st.classList.toggle('fullscreen', uploadState.fullscreen);
+            const btn = $('fsBtn');
+            if (btn) btn.textContent = uploadState.fullscreen ? 'Exit full screen' : 'Full screen';
+        }
+        function buildPreviewContent() {
+            if (!uploadState.file && !uploadState.docId) return '<p class="muted">Upload a synthetic PDF, PNG, JPEG, or TXT invoice to preview it here.</p>';
+            const tf = `transform:scale(${uploadState.zoom}) rotate(${uploadState.rotate}deg)`;
+            if (uploadState.docId && uploadState.mime === 'application/pdf') {
+                return `<img id="previewImg" src="/api/documents/${uploadState.docId}/page/${uploadState.page}" alt="Invoice page ${uploadState.page}" style="${tf}">`;
+            }
+            if (uploadState.docId && uploadState.mime.startsWith('image/')) {
+                return `<img id="previewImg" src="/api/documents/${uploadState.docId}/file" alt="Original invoice image" style="${tf}">`;
+            }
+            if (uploadState.previewUrl && (uploadState.mime.startsWith('image/') || /\.(png|jpe?g)$/i.test(uploadState.file?.name || ''))) {
+                return `<img id="previewImg" src="${uploadState.previewUrl}" alt="Invoice image preview" style="${tf}">`;
+            }
+            if (uploadState.previewUrl && (uploadState.mime === 'application/pdf' || /\.pdf$/i.test(uploadState.file?.name || ''))) {
+                return `<iframe src="${uploadState.previewUrl}" title="PDF preview" style="width:100%;height:500px;border:0;background:#fff"></iframe>`;
+            }
+            if (uploadState.rawText) return `<pre>${esc(uploadState.rawText)}</pre>`;
+            return `<p class="muted">Selected: ${esc(uploadState.file?.name || 'Document')}. Click Extract Invoice to preview and read fields.</p>`;
+        }
+        function editor() {
+            const gemReady = Boolean(meta.gemini_configured && meta.gemini_sdk_installed);
+            const gemNote = gemReady
+                ? `Gemini AI configured (${esc(meta.gemini_model)})`
+                : !meta.gemini_sdk_installed ? 'Gemini SDK not installed' : 'Gemini API key not configured';
+            if (uploadState.mode === 'manual') {
+                return `<div class="row"><p class="muted">Enter a synthetic itemized invoice manually when uploading is not available.</p><button onclick="uploadState.mode='upload';render()">← Back to document upload</button></div>`
+                    + manualInvoicePanel();
+            }
+            const ex = uploadState.extracted;
+            const calc = uploadState.calculated;
+            const uncSet = new Set(uploadState.uncertain || []);
+            const fld = (label, val, key) => {
+                const isUnc = uncSet.has(key) || val === null || val === undefined || val === '';
+                return `<div class="field"><label>${esc(label)}${isUnc ? ' <span class="uncertain-flag">• check</span>' : ''}</label><input value="${esc(val === null || val === undefined ? '' : val)}" readonly class="${isUnc ? 'modified-field' : ''}"></div>`;
+            };
+            const itemRows = (calc?.items || []).map(it => [
+                it.line_no,
+                esc(it.product_name || '—'),
+                it.quantity ?? '—',
+                esc(it.unit || '—'),
+                it.unit_price_paise != null ? moneyPaise(it.unit_price_paise) : '—',
+                it.extracted_line_total_paise != null ? moneyPaise(it.extracted_line_total_paise) : '—',
+                it.calculated_line_total_paise != null
+                    ? (it.line_consistent ? moneyPaise(it.calculated_line_total_paise) : '<span class="diff">' + moneyPaise(it.calculated_line_total_paise) + '</span>')
+                    : '—'
+            ]);
+            const rightHtml = ex ? `
+                <div class="row"><h3>Extracted Invoice Data</h3><span class="method-pill">${esc(uploadState.method)}</span></div>
+                <p class="help">All extracted fields are read-only by default. Extraction alone never initiates a payment.</p>
+                ${uploadState.warnings.length ? '<div class="panel" style="margin:10px 0;padding:10px 12px;border-color:var(--warn)"><small class="uncertain-flag">Warnings / Uncertain fields</small><ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px">' + uploadState.warnings.map(w => '<li>' + esc(w) + '</li>').join('') + '</ul></div>' : ''}
+                <div class="form-grid cols-2">
+                    ${fld('Invoice Number', ex.invoice_number, 'invoice_number')}
+                    ${fld('Supplier Name', ex.supplier_name, 'supplier_name')}
+                    ${fld('Purchase Order Number', ex.purchase_order_number, 'purchase_order_number')}
+                    ${fld('Invoice Date', ex.invoice_date, 'invoice_date')}
+                    ${fld('Payment Account', ex.payment_account, 'payment_account')}
+                    ${fld('Currency', ex.currency || 'INR', 'currency')}
+                    ${fld('Subtotal (extracted)', ex.subtotal != null ? money(ex.subtotal) : '', 'subtotal')}
+                    ${fld('Tax', ex.tax != null ? money(ex.tax) : '₹0', 'tax')}
+                    ${fld('Discount', ex.discount != null ? money(ex.discount) : '₹0', 'discount')}
+                    ${fld('Grand Total (extracted)', ex.grand_total != null ? money(ex.grand_total) : '', 'grand_total')}
+                </div>
+                <div class="info-kv" style="margin:10px 0">
+                    <div><small>Calculated Subtotal</small><b>${calc?.subtotal_paise != null ? moneyPaise(calc.subtotal_paise) : '—'}</b></div>
+                    <div><small>Calculated Grand Total</small><b class="${calc?.totals_consistent === false ? 'diff' : ''}">${calc?.calculated_grand_total_paise != null ? moneyPaise(calc.calculated_grand_total_paise) : '—'}</b></div>
+                </div>
+                <h3>Extracted Line Items (${itemRows.length})</h3>
+                ${itemRows.length ? table(['#', 'Product', 'Qty', 'Unit', 'Unit Price', 'Bill Total', 'Calc Total'], itemRows, 'item-table') : '<p class="err">No line items extracted. Submitting will hold this invoice for review.</p>'}
+                ${(() => {
+                    const amtPaise = calc?.calculated_grand_total_paise ?? (ex.grand_total != null ? toPaise(ex.grand_total) : 0);
+                    const bud = budgetSummary();
+                    const availP = Math.round(bud.available * 100);
+                    const resvTargetP = Math.round(bud.reserve_target * 100);
+                    const projP = availP - amtPaise;
+                    const shortP = Math.max(0, resvTargetP - projP);
+                    const mode = dbBudget?.reserve_protection_mode || 'ADVISORY';
+                    const cls = shortP > 0 ? 'warn-banner' : 'info-kv';
+                    const txt = projP < 0
+                        ? 'Exceeds available weekly budget balance by ' + moneyPaise(-projP) + ' (will be blocked).'
+                        : shortP > 0
+                            ? 'Paying this ' + moneyPaise(amtPaise) + ' invoice will leave ' + moneyPaise(projP) + ' available. This is ' + moneyPaise(shortP) + ' below your rent reserve target of ' + moneyPaise(resvTargetP) + ' (' + mode + ' mode).'
+                            : 'Projected weekly budget balance after payment: ' + moneyPaise(projP) + ' (meets rent reserve target of ' + moneyPaise(resvTargetP) + ').';
+                    return '<div class="' + cls + '" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px"><small><b>Cash-Flow Impact Preview (backend-verified on submit)</b></small><p style="margin:4px 0 0;font-size:12.5px">' + esc(txt) + '</p></div>';
+                })()}
+                <div class="flex" style="margin-top:16px">
+                    <button class="primary" onclick="submitExtractedInvoice()">Run Verification & Submit</button>
+                    <button onclick="resetUploadState();render()">Replace Document</button>
+                </div>` : `<h3>Extracted Invoice Data</h3>
+                <p class="muted">Select a synthetic invoice on the left and click <b>Extract Invoice</b> to view validated structured fields, product line items, and independent Decimal calculations.</p>
+                <p class="help">Local extraction fallback: PDF text parser · Tesseract OCR (${meta.ocr_available ? 'available' : 'not installed'}) · ${gemNote}.</p>`;
+
+            return `<div class="row"><p class="muted">Use synthetic invoices only. Original files are stored in protected local storage and never exposed publicly.</p><button onclick="uploadState.mode='manual';render()">Manual itemized entry</button></div>
+            <div class="split-screen">
+                <section class="panel" style="margin-top:0">
+                    <div class="row"><h3>Original Document</h3>${uploadState.file ? '<button onclick="resetUploadState();render()">Replace</button>' : ''}</div>
+                    <div id="dropzone" class="dropzone" onclick="$('file').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');handleInvoiceFile(event.dataTransfer.files[0])">
+                        <p><b>${uploadState.file ? esc(uploadState.file.name) : 'Drag & drop synthetic invoice here'}</b></p>
+                        <small>PDF, PNG, JPEG or TXT · up to 4 MB · Click to browse files</small>
+                        <input id="file" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg" style="display:none" onchange="handleInvoiceFile(this.files[0])">
+                    </div>
+                    <div class="flex" style="margin-top:12px;justify-content:space-between">
+                        <label class="help"><input type="checkbox" id="useGemini" ${gemReady ? '' : 'disabled'}> Use Google Gemini AI (${esc(gemNote)})</label>
+                        <button class="primary" ${!uploadState.file || uploadState.busy ? 'disabled' : ''} onclick="runStructuredExtract()">${uploadState.busy ? 'Extracting…' : 'Extract Invoice'}</button>
+                    </div>
+                    <div id="extractErr" class="err">${esc(uploadState.err || '')}</div>
+                    <div class="preview-toolbar">
+                        <button type="button" onclick="previewZoom(-0.2)">−</button>
+                        <span id="zoomLabel" class="help">${Math.round(uploadState.zoom * 100)}%</span>
+                        <button type="button" onclick="previewZoom(0.2)">+</button>
+                        <button type="button" onclick="previewRotate()">Rotate</button>
+                        <button type="button" ${uploadState.page <= 1 ? 'disabled' : ''} onclick="previewPage(-1)">Prev</button>
+                        <span class="help">Page ${uploadState.page} of ${uploadState.pageCount}</span>
+                        <button type="button" ${uploadState.page >= uploadState.pageCount ? 'disabled' : ''} onclick="previewPage(1)">Next</button>
+                        <button type="button" id="fsBtn" onclick="previewFullscreen()">${uploadState.fullscreen ? 'Exit full screen' : 'Full screen'}</button>
+                    </div>
+                    <div id="previewStage" class="preview-stage ${uploadState.fullscreen ? 'fullscreen' : ''}">${buildPreviewContent()}</div>
+                </section>
+                <section class="panel" style="margin-top:0">${rightHtml}</section>
+            </div>`;
+        }
+        async function runStructuredExtract() {
+            if (!uploadState.file) return alert('Choose a synthetic invoice file first.');
+            const useGemini = Boolean($('useGemini')?.checked);
+            let consent = false;
+            if (useGemini) {
+                consent = confirm('Send this SYNTHETIC document to the external Google Gemini API for structured extraction? API usage may apply. Never upload real financial documents.');
+                if (!consent) return;
+            }
+            uploadState.busy = true;
+            uploadState.err = '';
+            render();
+            try {
+                const fd = new FormData();
+                fd.append('file', uploadState.file);
+                fd.append('use_gemini', String(useGemini));
+                fd.append('consent', String(consent));
+                const resp = await fetch('/api/invoices/extract', { method: 'POST', headers: { 'X-Demo': 'local' }, body: fd });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.detail || 'Extraction failed.');
+                uploadState.docId = data.document_id;
+                uploadState.mime = data.mime_type;
+                uploadState.pageCount = data.page_count || 1;
+                uploadState.page = 1;
+                uploadState.method = data.extraction_method;
+                uploadState.rawText = data.raw_text || '';
+                uploadState.extracted = data.extracted;
+                uploadState.calculated = data.calculated;
+                uploadState.uncertain = data.uncertain_fields || [];
+                uploadState.warnings = data.warnings || [];
+                $('notice').textContent = 'Extracted via ' + data.extraction_method + '. Review all fields before submitting for verification.';
+            } catch (e) {
+                uploadState.err = e.message;
+            } finally {
+                uploadState.busy = false;
+                render();
+            }
+        }
+        async function submitExtractedInvoice() {
+            if (!uploadState.extracted || !uploadState.docId) return;
+            const ex = uploadState.extracted;
+            const calc = uploadState.calculated || {};
+            const validItems = (calc.items || []).filter(it => it.product_name && it.quantity > 0 && it.unit_price_paise != null).map((it, idx) => ({
+                line_no: idx + 1,
+                item_name: it.product_name,
+                quantity: Number(it.quantity),
+                unit: it.unit || 'Other',
+                unit_price_paise: Number(it.unit_price_paise),
+                line_total_paise: it.extracted_line_total_paise != null ? Number(it.extracted_line_total_paise) : calcLinePaise(it.quantity, it.unit_price_paise / 100)
+            }));
+            const grandPaise = calc.extracted_grand_total_paise != null ? calc.extracted_grand_total_paise : (calc.calculated_grand_total_paise != null ? calc.calculated_grand_total_paise : 0);
+            try {
+                const res = await api('/api/invoices', 'POST', {
+                    invoice_number: ex.invoice_number || null,
+                    supplier: ex.supplier_name || null,
+                    po_number: ex.purchase_order_number || null,
+                    invoice_date: ex.invoice_date || null,
+                    currency: ex.currency || 'INR',
+                    account_ref: ex.payment_account || null,
+                    amount_paise: grandPaise,
+                    subtotal_paise: calc.subtotal_paise,
+                    tax_paise: calc.tax_paise || 0,
+                    discount_paise: calc.discount_paise || 0,
+                    day_label: 'Upload',
+                    document_id: uploadState.docId,
+                    extraction_method: uploadState.method,
+                    extracted_json: ex,
+                    calculated_json: calc,
+                    uncertain_fields: uploadState.uncertain || [],
+                    items: validItems,
+                    is_demo: false
+                });
+                resetUploadState();
+                await update('get', {}, 0);
+                const idx = state.rows.findIndex(r => r.db_id === res.invoice.db_id);
+                if (idx >= 0) details(idx);
+                $('notice').textContent = res.invoice.final_decision_label || res.invoice.reason;
+            } catch (e) { $('notice').textContent = e.message; alert(e.message); }
+        }
+        function manualInvoicePanel() {
+            const rows = manualInvItems.map((it, idx) => [
+                String(idx + 1),
+                '<input value="' + esc(it.item_name) + '" oninput="manualInvItems[' + idx + '].item_name=this.value" required>',
+                '<input type="number" min="0.0001" step="any" value="' + esc(it.quantity) + '" oninput="manualInvItems[' + idx + '].quantity=this.value;recalcManualInv()" required>',
+                '<select onchange="manualInvItems[' + idx + '].unit=this.value">' + unitOptionsHtml(it.unit) + '</select>',
+                '<input type="number" min="0" step="0.01" value="' + esc(it.unit_price) + '" oninput="manualInvItems[' + idx + '].unit_price=this.value;recalcManualInv()" required>',
+                '<span class="num" id="manLine_' + idx + '"><b>' + moneyPaise(calcLinePaise(it.quantity, it.unit_price)) + '</b></span>',
+                '<button type="button" class="link" onclick="if(manualInvItems.length>1){manualInvItems.splice(' + idx + ',1);render()}">Remove</button>'
+            ]);
+            const totalPaise = manualInvItems.reduce((n, x) => n + calcLinePaise(x.quantity, x.unit_price), 0);
+            return `<div class="panel">
+                <h3>Manual Itemized Invoice Entry</h3>
+                <form onsubmit="submitManualInvoice(event)">
+                    <div class="form-grid">
+                        <div class="field"><label for="miNum">Invoice Number *</label><input id="miNum" required maxlength="40"></div>
+                        <div class="field"><label for="miSup">Supplier Name *</label><input id="miSup" required maxlength="120"></div>
+                        <div class="field"><label for="miPo">Purchase Order Number *</label><input id="miPo" required maxlength="40"></div>
+                        <div class="field"><label for="miDate">Invoice Date</label><input id="miDate" type="date" value="${esc(meta.today)}"></div>
+                        <div class="field"><label for="miAcc">Payment Account Reference *</label><input id="miAcc" required maxlength="64"></div>
+                        <div class="field"><label for="miTotal">Invoice Grand Total (₹)</label><input id="miTotal" type="number" step="0.01" min="0" value="${(totalPaise / 100).toFixed(2)}" required></div>
+                    </div>
+                    <div class="row" style="margin-top:12px"><h3>Invoice Line Items</h3><button type="button" onclick="manualInvItems.push({item_name:'',quantity:'1',unit:'Kilogram',unit_price:''});render()">+ Add Item</button></div>
+                    ${table(['#', 'Product Name *', 'Qty *', 'Unit *', 'Unit Price (₹) *', 'Line Total', ''], rows, 'item-table')}
+                    <div class="grand-box"><span class="muted">Calculated Sum</span><b id="manGrand">${moneyPaise(totalPaise)}</b></div>
+                    <button class="primary" type="submit">Submit for Verification</button>
+                </form>
+            </div>`;
+        }
+        function recalcManualInv() {
+            let sum = 0;
+            manualInvItems.forEach((it, idx) => {
+                const lp = calcLinePaise(it.quantity, it.unit_price);
+                sum += lp;
+                const el = $('manLine_' + idx);
+                if (el) el.innerHTML = '<b>' + moneyPaise(lp) + '</b>';
+            });
+            if ($('manGrand')) $('manGrand').textContent = moneyPaise(sum);
+            if ($('miTotal')) $('miTotal').value = (sum / 100).toFixed(2);
+        }
+        async function submitManualInvoice(e) {
+            e.preventDefault();
+            try {
+                const items = manualInvItems.map((it, idx) => ({
+                    line_no: idx + 1,
+                    item_name: it.item_name.trim(),
+                    quantity: Number(it.quantity),
+                    unit: it.unit,
+                    unit_price_paise: toPaise(it.unit_price),
+                    line_total_paise: calcLinePaise(it.quantity, it.unit_price)
+                }));
+                const res = await api('/api/invoices', 'POST', {
+                    invoice_number: $('miNum').value.trim(),
+                    supplier: $('miSup').value.trim(),
+                    po_number: $('miPo').value.trim(),
+                    invoice_date: $('miDate').value || null,
+                    account_ref: $('miAcc').value.trim(),
+                    amount_paise: toPaise($('miTotal').value),
+                    day_label: 'Manual',
+                    extraction_method: 'Manual itemized entry',
+                    items,
+                    is_demo: false
+                });
+                manualInvItems = [{ item_name: '', quantity: '1', unit: 'Kilogram', unit_price: '' }];
+                await update('get', {}, 0);
+                const idx = state.rows.findIndex(r => r.db_id === res.invoice.db_id);
+                if (idx >= 0) details(idx);
+            } catch (err) { $('notice').textContent = err.message; alert(err.message); }
+        }
+
+        // ---------------- AUDIT LOG (TAB 3) ----------------
+        function auditView() {
+            const sysRows = dbAuditLogs.map(l => [esc((l.created_at || '').slice(0, 19).replace('T', ' ')), esc(l.event_type), esc(l.invoice_number || '—'), money(l.amount || 0), esc(l.decision), esc(l.reason)]);
+            return '<div class="row"><h2>Decision history</h2><button onclick="download()">Export CSV</button></div>'
+                + table(['Time (UTC)', 'Day', 'Invoice', 'INR', 'Decision', 'Reason'], state.log.map(row => row.map((v, i) => i === 0 ? esc(v.slice(0, 19).replace('T', ' ')) : esc(v))))
+                + '<h2>Simulated payouts</h2>'
+                + table(['Receipt', 'Order', 'Amount', 'Account'], state.ledger.map(r => [esc(r.ref), esc(r.po), money(r.amount), esc(r.account)]))
+                + '<details><summary>Database audit trail (' + dbAuditLogs.length + ' recent events)</summary>'
+                + table(['Time (UTC)', 'Event', 'Invoice', 'INR', 'Decision', 'Reason'], sysRows)
+                + '</details>';
+        }
+
+        // ---------------- EVALUATION (TAB 4) ----------------
+        let evalDatasetId = 'rp1_extended';
+        let evalOverview = null;
+        let evalLoading = false;
+        let evalFilterResult = 'All', evalFilterLang = 'All', evalFilterCat = 'All';
+        let manualReviewStartIso = null;
+
+        async function loadEvalOverview(ds = evalDatasetId) {
+            evalDatasetId = ds;
+            evalLoading = true;
+            try {
+                evalOverview = await api('/api/evaluation/overview?dataset_id=' + encodeURIComponent(ds));
+            } catch (e) {
+                console.warn('Evaluation load failed:', e);
+            } finally {
+                evalLoading = false;
+                if (tab === 4) render();
+            }
+        }
+        async function runIsolatedEval() {
+            try {
+                $('notice').textContent = 'Running isolated benchmark in temporary database (no external payouts)...';
+                const res = await api('/api/evaluation/run', 'POST', { dataset_id: evalDatasetId });
+                await loadEvalOverview(evalDatasetId);
+                $('notice').textContent = 'Evaluation complete: ' + res.run.metrics.first_decision_accuracy.display + ' first-decision accuracy.';
+            } catch (e) { alert(e.message); }
+        }
+        async function downloadEvalReport(fmt) {
+            try {
+                const resp = await fetch('/api/evaluation/report.' + fmt + '?dataset_id=' + encodeURIComponent(evalDatasetId), { headers: { 'X-Demo': 'local' } });
+                if (!resp.ok) {
+                    const err = await resp.json().catch(() => ({}));
+                    throw new Error(err.detail || 'Report unavailable. Run evaluation first.');
+                }
+                const blob = await resp.blob();
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank', 'noopener');
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch (e) { alert(e.message); }
+        }
+        async function startManualReview() {
+            try {
+                const pack = await api('/api/evaluation/manual-pack?dataset_id=' + encodeURIComponent(evalDatasetId));
+                manualReviewStartIso = new Date().toISOString();
+                const cards = pack.cases.map((c, idx) => {
+                    const po = c.purchase_order;
+                    const poHtml = po
+                        ? (po.items ? '<small><b>PO ' + esc(po.po_number) + '</b> · ' + esc(po.supplier) + ' · Trusted acct: ' + esc(po.trusted_account) + ' (' + (po.account_verified ? 'Verified' : 'Unverified') + ')</small>'
+                            + '<small>' + po.items.map(it => esc(it.name) + ': ord ' + it.ordered_qty + ', recv ' + it.received_qty + ' ' + esc(it.unit) + ' @ ₹' + (it.unit_price_paise / 100)).join(' | ') + '</small>'
+                            : '<small><b>PO ' + esc(po.po_number) + '</b> · ' + esc(po.supplier) + ' (' + esc(po.note || '') + ')</small>')
+                        : '<small>No matching purchase order provided.</small>';
+                    const invItemsHtml = c.items?.length
+                        ? '<small><b>Billed items:</b> ' + c.items.map(it => esc(it.item_name) + ' ' + it.quantity + ' ' + esc(it.unit) + ' @ ₹' + (it.unit_price_paise / 100)).join(' | ') + '</small>'
+                        : '';
+                    return [
+                        '<b>' + esc(c.scenario_id) + '</b><small>' + esc(c.invoice_id) + ' · ' + esc(c.language) + '</small>',
+                        '<pre style="margin:0;white-space:pre-wrap;font-size:11.5px">' + esc(c.raw_text) + '</pre>' + invItemsHtml,
+                        poHtml,
+                        '<select id="mr_' + idx + '" data-sid="' + esc(c.scenario_id) + '" required><option value="">Choose...</option><option value="Pay">Pay</option><option value="Block">Block</option><option value="Hold">Hold for verification</option><option value="Approve">Request owner approval</option></select>'
+                    ];
+                });
+                const html = '<div class="panel" style="margin:0 0 12px"><p class="help"><b>Blind Manual Review</b> — AI outputs, expected answers, scores, and hints are hidden until you submit.</p>'
+                    + '<p class="help"><b>Frozen Rules:</b> Weekly budget ₹' + pack.rules.weekly_budget_inr.toLocaleString('en-IN') + ' · Approval threshold ₹' + pack.rules.approval_threshold_inr.toLocaleString('en-IN') + ' · Reserve target ₹' + pack.rules.reserve_target_inr.toLocaleString('en-IN') + ' (advisory).</p>'
+                    + '<div class="field" style="max-width:260px"><label for="mrReviewer">Reviewer Name</label><input id="mrReviewer" value="Human Reviewer" maxlength="80"></div></div>'
+                    + table(['Scenario', 'Invoice (Original)', 'Trusted Order / GRN', 'Your Decision'], cards)
+                    + '<div class="buttons flex" style="margin-top:12px"><button class="primary" onclick="submitManualReview(' + pack.cases.length + ')">Submit Manual Baseline</button><button onclick="$(\'modal\').close()">Cancel</button></div>';
+                openModal('Blind Manual Review · ' + pack.dataset_id, html, true);
+            } catch (e) { alert(e.message); }
+        }
+        async function submitManualReview(count) {
+            const answers = {};
+            for (let i = 0; i < count; i++) {
+                const el = $('mr_' + i);
+                if (!el || !el.value) return alert('Select a decision for all ' + count + ' invoices before submitting.');
+                answers[el.dataset.sid] = el.value;
+            }
+            const completedAt = new Date().toISOString();
+            const durSec = Math.max(0, Math.round((new Date(completedAt) - new Date(manualReviewStartIso || completedAt)) / 1000));
+            try {
+                await api('/api/evaluation/manual-sessions', 'POST', {
+                    dataset_id: evalDatasetId,
+                    reviewer_name: ($('mrReviewer')?.value || 'Human Reviewer').trim(),
+                    answers,
+                    started_at: manualReviewStartIso || completedAt,
+                    completed_at: completedAt,
+                    duration_seconds: durSec
+                });
+                $('modal').close();
+                await loadEvalOverview(evalDatasetId);
+                $('notice').textContent = 'Blind manual baseline saved (' + durSec + 's). Side-by-side comparison updated.';
+            } catch (e) { alert(e.message); }
+        }
+        function viewEvalScenario(sid) {
+            const s = (evalOverview?.latest_run?.scenarios || []).find(x => x.scenario_id === sid);
+            if (!s) return;
+            const checksHtml = (s.checks || []).length
+                ? '<h3>Verification checks</h3><div class="checks-list">' + s.checks.map(c => '<div class="check-item"><div class="row"><b>' + esc(c.name) + '</b><span class="' + chkClass(c.status) + '">' + esc(c.status) + '</span></div><small>' + esc(c.detail) + '</small></div>').join('') + '</div>'
+                : '';
+            const html = '<div class="info-kv">'
+                + '<div><small>Scenario ID</small><b>' + esc(s.scenario_id) + '</b></div>'
+                + '<div><small>Invoice ID</small><b>' + esc(s.invoice_id) + '</b></div>'
+                + '<div><small>Language</small>' + esc(s.language) + '</div>'
+                + '<div><small>Result</small><span class="vbadge ' + (s.result === 'Passed' ? 'v-verified' : 'v-rejected') + '">' + esc(s.result) + '</span></div>'
+                + '<div><small>Expected Decision</small><b>' + esc(s.expected_decision) + '</b></div>'
+                + '<div><small>Actual AI Decision</small><b>' + esc(s.actual_decision) + '</b></div>'
+                + '</div><p><b>Expected Rationale:</b> ' + esc(s.expected_note) + '</p>'
+                + '<p><b>Agent Explanation:</b> ' + esc(s.explanation) + '</p>' + checksHtml;
+            openModal('Scenario Details · ' + s.scenario_id, html, true);
+        }
+        async function annotateOperationalInvoice(invId, invNo) {
+            const val = prompt('Enter expected ground-truth decision for ' + invNo + ' (Pay, Block, Hold, Approve):');
+            if (!val) return;
+            const normV = val.trim().charAt(0).toUpperCase() + val.trim().slice(1).toLowerCase();
+            if (!['Pay', 'Block', 'Hold', 'Approve'].includes(normV)) return alert('Enter one of: Pay, Block, Hold, Approve');
+            const notes = prompt('Optional annotation notes:') || '';
+            try {
+                await api('/api/evaluation/annotations', 'POST', { invoice_id: invId, expected_decision: normV, notes });
+                await loadEvalOverview(evalDatasetId);
+                $('notice').textContent = 'Saved ground-truth annotation for ' + invNo + '.';
+            } catch (e) { alert(e.message); }
+        }
+        function evaluate() {
+            if (!evalOverview && !evalLoading) { loadEvalOverview(evalDatasetId); }
+            const ov = evalOverview;
+            const dsOpts = (ov?.available_datasets || [
+                { id: 'rp1_extended', label: 'RP-1 Extended Benchmark (16 cases)' },
+                { id: 'original_week', label: 'Original Sample Week (8 cases)' },
+                { id: 'combined', label: 'Combined Benchmark (24 cases)' }
+            ]).map(d => '<option value="' + esc(d.id) + '" ' + (d.id === evalDatasetId ? 'selected' : '') + '>' + esc(d.label) + '</option>').join('');
+
+            const toolbar = '<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:12px">'
+                + '<div class="flex" style="gap:8px;flex-wrap:wrap"><label for="evalDs" class="help" style="margin:0">Dataset:</label>'
+                + '<select id="evalDs" onchange="loadEvalOverview(this.value)">' + dsOpts + '</select>'
+                + '<button class="primary" onclick="runIsolatedEval()">Run Isolated Evaluation</button>'
+                + '<button onclick="startManualReview()">Start Manual Review</button></div>'
+                + '<div class="flex" style="gap:8px"><button onclick="downloadEvalReport(\'pdf\')">Export PDF</button><button onclick="downloadEvalReport(\'csv\')">Export CSV</button></div>'
+                + '</div>';
+
+            const rules = ov?.frozen_rules || { budget_limit_inr: 20000, approval_threshold_inr: 5500, reserve_target_inr: 3000, operational_budget_limit_inr: 20000, audit_note: '' };
+            const auditNote = '<div class="panel" style="margin:0 0 12px;padding:10px 14px"><small><b>Frozen Evaluation Rules:</b> Weekly budget ₹' + rules.budget_limit_inr.toLocaleString('en-IN') + ' · Approval threshold ₹' + rules.approval_threshold_inr.toLocaleString('en-IN') + ' · Rent reserve ₹' + rules.reserve_target_inr.toLocaleString('en-IN') + ' (advisory) · Mocked local ledger (zero external RazorpayX payouts).</small>'
+                + (rules.audit_note ? '<br><small class="muted"><b>Budget Audit:</b> ' + esc(rules.audit_note) + '</small>' : '') + '</div>';
+
+            const run = ov?.latest_run;
+            const manual = ov?.latest_manual;
+            let kpiHtml = '';
+            let cmpHtml = '';
+            let tableHtml = '';
+
+            if (!run) {
+                kpiHtml = '<div class="empty"><h2>No evaluation run persisted for this dataset</h2><p>Click <b>Run Isolated Evaluation</b> to execute the labeled benchmark inside a temporary SQLite database without touching operational records.</p></div>';
+            } else {
+                const m = run.metrics;
+                const kpis = [
+                    ['Total Evaluated Invoices', String(m.total_evaluated), 'Labeled benchmark cases only'],
+                    ['Invoice Matching Accuracy', m.matching_accuracy.display, 'PO & supplier linked accurately'],
+                    ['Correct First-Decision', m.first_decision_accuracy.display, 'Matched ground-truth decision'],
+                    ['Approval-Rule Compliance', m.approval_compliance.display, 'Matched bills > ₹5,500 held'],
+                    ['Duplicate Detection Rate', m.duplicate_detection.display, 'Duplicates blocked or held'],
+                    ['Changed-Payee Detection', m.changed_payee_detection.display, 'Account changes caught'],
+                    ['False Positive Rate', m.false_positive_rate.display, 'Valid bills wrongly held/blocked'],
+                    ['Unsafe Attempts Prevented', m.unsafe_prevented.display, 'Risky bills not auto-paid'],
+                    ['Prevented Amount', m.prevented_amount_display, 'Deduplicated per invoice'],
+                ];
+                kpiHtml = '<div class="kpi-grid">' + kpis.map(([lbl, val, sub]) => '<div class="kpi-card"><small>' + esc(lbl) + '</small><b>' + esc(val) + '</b><span class="kpi-sub">' + esc(sub) + '</span></div>').join('') + '</div>';
+
+                if (!manual) {
+                    cmpHtml = '<div class="panel"><h2>AI Agent vs Manual Baseline</h2><p class="help"><b>Manual baseline not completed</b> for this dataset. Click <b>Start Manual Review</b> to complete a blind review under identical frozen rules.</p></div>';
+                } else {
+                    const hm = manual.metrics;
+                    const cmpItems = [
+                        ['First-Decision Accuracy', m.first_decision_accuracy, hm.first_decision_accuracy],
+                        ['Approval Compliance', m.approval_compliance, hm.approval_compliance],
+                        ['Duplicate Detection', m.duplicate_detection, hm.duplicate_detection],
+                        ['Unsafe Prevented', m.unsafe_prevented, hm.unsafe_prevented],
+                    ];
+                    const bars = cmpItems.map(([label, ai, hu]) => '<div class="cmp-row"><div class="cmp-labels"><b>' + esc(label) + '</b><span>AI: ' + esc(ai.display) + '  |  Manual: ' + esc(hu.display) + '</span></div>'
+                        + '<div class="cmp-track" aria-label="AI ' + esc(label) + ' ' + esc(ai.display) + '"><div class="cmp-fill-ai" style="width:' + (ai.pct ?? 0) + '%"></div></div>'
+                        + '<div class="cmp-track" aria-label="Manual ' + esc(label) + ' ' + esc(hu.display) + '"><div class="cmp-fill-hu" style="width:' + (hu.pct ?? 0) + '%"></div></div></div>').join('');
+                    cmpHtml = '<div class="panel"><h2>AI Agent vs Manual Baseline</h2>'
+                        + '<small class="muted">Reviewer: ' + esc(manual.reviewer_name) + ' · Measured review time: ' + manual.duration_seconds + 's · Missed risks (AI/Manual): ' + m.missed_risks + ' / ' + hm.missed_risks + ' · False positives (AI/Manual): ' + m.false_positives + ' / ' + hm.false_positives + '</small>'
+                        + bars + '</div>';
+                }
+
+                const manualMap = {};
+                if (manual) (manual.scenarios || []).forEach(x => { manualMap[x.scenario_id] = x.manual_decision; });
+                const allCats = [...new Set(run.scenarios.map(s => s.risk_category))];
+                const filtered = run.scenarios.filter(s =>
+                    (evalFilterResult === 'All' || s.result === evalFilterResult)
+                    && (evalFilterLang === 'All' || s.language === evalFilterLang)
+                    && (evalFilterCat === 'All' || s.risk_category === evalFilterCat)
+                );
+                const filterBar = '<div class="flex" style="gap:8px;flex-wrap:wrap;margin:10px 0">'
+                    + '<select onchange="evalFilterResult=this.value;render()"><option value="All">Result: All</option><option value="Passed" ' + (evalFilterResult==='Passed'?'selected':'') + '>Passed</option><option value="Failed" ' + (evalFilterResult==='Failed'?'selected':'') + '>Failed</option></select>'
+                    + '<select onchange="evalFilterLang=this.value;render()"><option value="All">Language: All</option>' + ['English','Hindi','Marathi','Mixed'].map(l => '<option value="' + l + '" ' + (evalFilterLang===l?'selected':'') + '>' + l + '</option>').join('') + '</select>'
+                    + '<select onchange="evalFilterCat=this.value;render()"><option value="All">Category: All</option>' + allCats.map(c => '<option value="' + esc(c) + '" ' + (evalFilterCat===c?'selected':'') + '>' + esc(c) + '</option>').join('') + '</select>'
+                    + '</div>';
+                const sRows = filtered.map(s => [
+                    '<b>' + esc(s.scenario_id) + '</b>',
+                    esc(s.invoice_id),
+                    esc(s.language),
+                    esc(s.title),
+                    esc(s.expected_decision),
+                    '<b>' + esc(s.actual_decision) + '</b>',
+                    esc(manualMap[s.scenario_id] || '—'),
+                    '<span class="vbadge ' + (s.result === 'Passed' ? 'v-verified' : 'v-rejected') + '">' + esc(s.result) + '</span>',
+                    '<div class="wrap-cell"><small>' + esc(s.explanation) + '</small></div>',
+                    '<button class="link" onclick="viewEvalScenario(\'' + esc(s.scenario_id) + '\')">View details</button>'
+                ]);
+                tableHtml = '<h2>Test Scenario Results</h2>' + filterBar + table(['Scenario', 'Invoice', 'Lang', 'Scenario Title', 'Expected', 'AI', 'Manual', 'Result', 'Explanation', ''], sRows);
+            }
+
+            const opTests = ov?.operational_tests || [];
+            const opHtml = '<div class="panel" style="margin-top:16px"><h2>Recent Operational Test Invoices</h2>'
+                + '<p class="help">Operational history is strictly separate from controlled benchmark scores and is never auto-labeled as Passed.</p>'
+                + (opTests.length ? table(['Invoice', 'Supplier / PO', 'Amount', 'Observed Status', 'Annotated Truth', ''], opTests.map(o => [
+                    '<b>' + esc(o.invoice_number) + '</b>',
+                    esc(o.supplier_name_raw) + '<small>' + esc(o.po_number_raw || '—') + '</small>',
+                    moneyPaise(o.amount_paise),
+                    esc(o.final_decision_label || o.status),
+                    o.annotated_expected ? '<b>' + esc(o.annotated_expected) + '</b>' : '<small class="muted">Unlabeled</small>',
+                    '<button class="link" onclick="annotateOperationalInvoice(' + o.id + ',\'' + esc(o.invoice_number) + '\')">Annotate</button>'
+                ])) : '<p class="help">No non-demo operational invoices recorded yet.</p>') + '</div>';
+
+            return toolbar + auditNote + kpiHtml + cmpHtml + tableHtml + opHtml;
+        }
+
+        // ---------------- ICONS, THEME & NAVIGATION ----------------
+        const paths = [
+            'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+            'M5 2h10l4 4v16H5z M12 9v8 M8 13h8',
+            'M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6',
+            'M3 12a9 9 0 1 0 2-6L3 9 M3 4v5h5 M12 7v5l4 2',
+            'M3 3v18h18 M8 16v-5 M13 16V5 M18 16v-8',
+            'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+            'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2 M12 21v2 M1 12h2 M21 12h2 M4 4l2 2 M18 18l2 2 M20 4l-2 2 M6 18l-2 2',
+            'M5 3h14v18H5z M8 9l2 2 5-5 M8 15h8',
+            'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M23 11h-6',
+            'M20 7l-8-4-8 4 8 4 8-4z M4 7v10l8 4 8-4V7 M12 11v10',
+            'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+            'M12 1v22 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'
+        ];
+        const icon = i => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[i] + '"/></svg>';
+        function setTheme(v) {
+            document.documentElement.dataset.theme = v;
+            $('theme').innerHTML = v === 'dark' ? icon(6) + 'Light mode' : icon(5) + 'Dark mode';
+            try { localStorage.setItem('vr-theme', v); } catch { }
+        }
+        function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+        let preferred = 'light';
+        try { preferred = localStorage.getItem('vr-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch { }
+        setTheme(preferred);
+
+        const statuses = ['Paid', 'Review', 'Blocked', 'Rejected'];
+        const isInvProcessing = r => r && r.status === 'Review' && String(r.final_decision_label || '').toLowerCase() === 'payment processing';
+        const invoiceDisplayStatus = r => {
+            if (!r) return 'Needs Review';
+            if (r.status === 'Paid') return 'Paid';
+            if (isInvProcessing(r)) return 'Payment Processing';
+            if (r.status === 'Review' && r.action === 'approve') return 'Awaiting Owner Approval';
+            if (String(r.final_decision_label || '').toLowerCase() === 'payment reversed') return 'Reversed';
+            if (r.status === 'Rejected' || String(r.final_decision_label || '').toLowerCase() === 'payment failed') return 'Failed';
+            if (r.status === 'Blocked') return 'Blocked';
+            return r.status === 'Review' ? 'Needs Review' : r.status;
+        };
+        const invoiceBadge = r => {
+            const label = invoiceDisplayStatus(r);
+            const cls = isInvProcessing(r) ? 'Processing' : (r.status || 'Review');
+            return '<span class="status ' + cls + '">' + esc(label) + '</span>';
+        };
+        const statusLabel = s => s === 'Review' ? 'Needs review' : s;
+        const badge = s => '<span class="status ' + s + '">' + statusLabel(s) + '</span>';
+        function go(i) {
+            if (!state || busy) return;
+            filter = 'All'; query = ''; tab = i; $('notice').textContent = ''; render(); window.scrollTo(0, 0);
+        }
+        function selectStatus(s) {
+            if (tab) go(0);
+            filter = s; query = ''; $('query').value = ''; listBills();
+        }
+        function supplier(r) { return esc(r.supplier.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) || 'Unknown supplier'); }
+        function chkClass(st) {
+            if (st === 'Passed') return 'chk-Passed';
+            if (st === 'Failed') return 'chk-Failed';
+            if (st === 'Review Required') return 'chk-Review';
+            return 'chk-Not';
+        }
+        function details(i) {
+            const r = state.rows[i], o = orders.find(x => x.po === r.po);
+            const pairs = [['Supplier', r.supplier, o?.supplier], ['Order', r.po, o?.po], ['Amount', money(r.amount), o ? money(o.amount) : ''], ['Account', r.account, o?.account]];
+            const rows = pairs.map(([k, left, right]) => [k, '<span class="' + (norm(left) !== norm(right || '') ? 'diff' : '') + '">' + esc(left || 'Missing') + '</span>', esc(right || '—')]);
+            const tw = r.three_way_report || {};
+            let twHtml = '';
+            if (tw.lines && tw.lines.length) {
+                const lrows = tw.lines.map(ln => {
+                    const diffPaise = (ln.invoice_unit_price_paise != null && ln.po_unit_price_paise != null) ? (ln.invoice_unit_price_paise - ln.po_unit_price_paise) : null;
+                    const diffText = ln.shortage_qty > 0 ? '<span class="diff">-' + fmtQty(ln.shortage_qty) + ' ' + esc(ln.unit || '') + '</span>' : (diffPaise ? '<span class="diff">' + moneyPaise(diffPaise) + '</span>' : '0');
+                    return [
+                        esc(ln.item_name),
+                        ln.ordered_qty != null ? fmtQty(ln.ordered_qty) + ' ' + esc(ln.unit || '') : '—',
+                        ln.accepted_qty != null ? fmtQty(ln.accepted_qty) : '—',
+                        fmtQty(ln.invoice_qty),
+                        ln.po_unit_price_paise != null ? moneyPaise(ln.po_unit_price_paise) : '—',
+                        ln.invoice_unit_price_paise != null ? moneyPaise(ln.invoice_unit_price_paise) : '—',
+                        diffText,
+                        esc(ln.status)
+                    ];
+                });
+                twHtml = '<h3>Three-way comparison (' + esc(r.three_way_status) + ')</h3>'
+                    + table(['Product', 'Ordered Qty', 'Received Qty', 'Invoiced Qty', 'Expected Price', 'Invoice Price', 'Difference', 'Status'], lrows);
+            } else if (r.three_way_status === 'header_only') {
+                twHtml = '<p class="help">Header-only legacy invoice: no extracted line items available for product-level three-way matching.</p>';
+            }
+            const checks = Array.isArray(r.checks) && r.checks.length ? r.checks : [];
+            const checksHtml = checks.length
+                ? '<h3>Verification checks</h3><div class="checks-list">' + checks.map(c => '<div class="check-item"><div class="row"><b>' + esc(c.name) + '</b><span class="' + chkClass(c.status) + '">' + esc(c.status) + '</span></div><small>' + esc(c.detail) + '</small></div>').join('') + '</div>'
+                : '';
+            const finalLabel = r.final_decision_label || (r.status === 'Paid' ? 'Payment completed' : r.status === 'Blocked' ? 'Payment blocked' : r.action === 'approve' ? 'Owner approval required' : 'Payment held');
+            const docLink = r.document_id ? '<p class="help">Original document: <a href="#" onclick="openProtectedDoc(' + r.document_id + ');return false">View protected upload #' + r.document_id + '</a>' + (r.extraction_method ? ' · ' + esc(r.extraction_method) : '') + '</p>' : '';
+            const processing = isInvProcessing(r);
+            const html = '<h1>' + money(r.amount) + '</h1><div class="row"><b>' + supplier(r) + '</b>' + invoiceBadge(r) + '</div>'
+                + '<small>' + esc(r.id) + ' · ' + esc(r.day) + (r.has_corrections ? ' · Corrected' : '') + '</small>'
+                + '<p><b>Final decision:</b> ' + esc(finalLabel) + '</p>'
+                + docLink
+                + table(['Field', 'Invoice', 'Trusted order'], rows)
+                + checksHtml
+                + twHtml
+                + '<h3>Payment decision explanation</h3><p>' + esc(r.reason) + '</p>'
+                + '<details><summary>View submitted text</summary><pre>' + esc(r.raw) + '</pre></details>'
+                + (processing ? '<div class="buttons flex"><span class="help">Payment settlement is currently processing. Re-evaluation, correction, and rejection are disabled until the provider returns a final status.</span></div>'
+                : (r.status === 'Review' && !busy ? '<div class="buttons flex">'
+                    + '<button onclick="openCorrectionForm(' + i + ')">Request Correction</button>'
+                    + '<button onclick="reevaluateInvoice(' + r.db_id + ',' + i + ')">Re-evaluate</button>'
+                    + '<button onclick="decide(' + i + ',false)">Reject invoice</button>'
+                    + (r.action === 'approve' ? '<button class="primary" onclick="decide(' + i + ',true)">Approve test payment</button>' : '<span class="help">Safety checks unresolved.</span>')
+                    + '</div>' : ''));
+            openModal('Invoice details', html, true);
+        }
+        async function openProtectedDoc(docId) {
+            try {
+                const resp = await fetch('/api/documents/' + docId + '/file', { headers: { 'X-Demo': 'local' } });
+                if (!resp.ok) throw new Error('Unable to fetch protected document.');
+                const blob = await resp.blob();
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank', 'noopener');
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+            } catch (e) { alert(e.message); }
+        }
+        async function openCorrectionForm(i) {
+            const r = state.rows[i];
+            let histHtml = '';
+            try {
+                const h = await api('/api/invoices/' + r.db_id + '/corrections');
+                if (h.corrections?.length) {
+                    histHtml = '<h3>Correction history</h3>' + table(['Time', 'Field', 'Original', 'Corrected', 'Reason'], h.corrections.map(c => [esc((c.created_at || '').slice(0, 19).replace('T', ' ')), esc(c.field_name), esc(c.original_value ?? '—'), esc(c.corrected_value ?? '—'), esc(c.reason)]));
+                }
+            } catch { }
+            const html = `<p class="help">Controlled correction preserves original extracted values, records an audit reason, and re-runs all verification checks. Never overwrites trusted supplier accounts.</p>
+                <form onsubmit="submitCorrection(event, ${r.db_id}, ${i})">
+                    <div class="form-grid cols-2">
+                        <div class="field"><label for="corField">Field to Correct *</label><select id="corField">
+                            <option value="invoice_number">Invoice Number</option>
+                            <option value="supplier_name">Supplier Name (sensitive)</option>
+                            <option value="purchase_order_number">PO Number (sensitive)</option>
+                            <option value="payment_account">Payment Account (sensitive)</option>
+                            <option value="grand_total">Grand Total INR (sensitive)</option>
+                            <option value="invoice_date">Invoice Date</option>
+                        </select></div>
+                        <div class="field"><label for="corValue">Corrected Value *</label><input id="corValue" required maxlength="300"></div>
+                        <div class="field span-all"><label for="corReason">Reason for Correction *</label><input id="corReason" required minlength="3" maxlength="300"></div>
+                    </div>
+                    <div class="buttons flex"><button class="primary" type="submit">Save Correction & Re-verify</button><button type="button" onclick="details(${i})">Cancel</button></div>
+                </form>${histHtml}`;
+            openModal('Request correction · ' + r.id, html, true);
+        }
+        async function submitCorrection(e, dbId, i) {
+            e.preventDefault();
+            try {
+                const res = await api('/api/invoices/' + dbId + '/correct', 'POST', {
+                    corrections: [{
+                        field_name: $('corField').value,
+                        new_value: $('corValue').value.trim(),
+                        reason: $('corReason').value.trim()
+                    }]
+                });
+                await update('get', {}, tab);
+                const idx = state.rows.findIndex(r => r.db_id === dbId);
+                details(idx >= 0 ? idx : i);
+                $('notice').textContent = 'Correction saved & re-verified. ' + res.invoice.reason;
+            } catch (err) { alert(err.message); }
+        }
+        function listBills() {
+            const rows = state.rows.map((r, i) => ({ ...r, i })).filter(r => (filter === 'All' || filter === r.status) && [r.id, r.supplier, r.po, r.day, r.reason].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+            $('filters').innerHTML = ['All', ...statuses].map(s => {
+                let n = state.rows.filter(r => s === 'All' || r.status === s).length;
+                return '<button class="' + (s === filter ? 'selected' : '') + '" aria-pressed="' + (s === filter) + '" onclick="selectStatus(\'' + s + '\')">' + statusLabel(s) + ' <span>' + n + '</span></button>';
+            }).join('');
+            if (!rows.length) {
+                $('bills').innerHTML = '<div class="empty"><h2>' + (state.rows.length ? 'No matching invoices' : 'No invoices this week') + '</h2><p>' + (state.rows.length ? 'Change your search or clear the status filter.' : 'Add an invoice or run the eight sample bills.') + '</p>' + (state.rows.length ? '<button onclick="selectStatus(\'All\')">Clear filters</button>' : '') + '</div>';
+                return;
+            }
+            $('bills').innerHTML = table(['Day', 'Supplier', 'Invoice', 'Amount', 'Status', 'Payment details', ''], rows.map(r => {
+                let reason = r.status === 'Paid' ? r.reason.match(/SIM-\d+/)?.[0] || r.reason : r.reason;
+                if (r.action === 'approve') reason = 'Reserved for approval';
+                if (reason.startsWith('Changed payee.')) reason = 'Account changed';
+                return [esc(r.day), supplier(r), esc(r.id) + '<small>' + esc(r.po) + '</small>', money(r.amount), invoiceBadge(r), '<div class="wrap-cell">' + esc(reason) + '</div>', '<button class="link" aria-label="Open ' + esc(r.id) + '" onclick="details(' + r.i + ')">' + (r.status === 'Review' && !isInvProcessing(r) ? 'Review' : 'View') + '</button>'];
+            })) + '<div class="footline row"><span>' + rows.length + ' of ' + state.rows.length + ' invoices</span><span>Owner approval above ' + money(approvalThreshold()) + '</span></div>';
+        }
+        function report() {
+            let dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            if (state.rows.some(r => !dayLabels.includes(r.day))) dayLabels.push('Other');
+            const values = dayLabels.map(d => state.rows.filter(r => (d === 'Other' ? !['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(r.day) : r.day === d) && r.status === 'Paid').reduce((v, r) => v + r.amount, 0)), max = Math.max(1, ...values);
+            return `<div class="grid"><section><h2>Daily payouts</h2><small id="barLabel">${money(spent())} paid this week</small><div class="bars">${values.map((v, i) => `<button aria-label="${dayLabels[i]} ${money(v)}" title="${dayLabels[i]} · ${money(v)}" style="height:${100 * v / max}%;${v ? '' : 'background:var(--line)'}" onclick="showDay('${dayLabels[i]}',${v})" onfocus="showDay('${dayLabels[i]}',${v})"><span>${dayLabels[i]}</span></button>`).join('')}</div></section>
+ <section><h2>Invoices by status</h2><div class="legend">${statuses.map(s => '<button onclick="selectStatus(\'' + s + '\')">' + badge(s) + '<b>' + state.rows.filter(r => r.status === s).length + ' ›</b></button>').join('')}</div></section></div>`;
+        }
+        function showDay(day, value) { $('barLabel').textContent = day + ' · ' + money(value) + ' paid'; }
+
+        function render() {
+            const bud = budgetSummary();
+            let pending = bud.reserved, available = bud.available, paidAmt = bud.paid, limitAmt = bud.limit;
+            const navMeta = {
+                0: { name: 'Invoices', title: 'Supplier invoices', icon: 0 },
+                1: { name: 'New Invoice', title: 'New invoice', icon: 1 },
+                6: { name: 'Suppliers', title: 'Suppliers', icon: 8 },
+                2: { name: 'Purchase Orders', title: 'Purchase orders', icon: 2 },
+                7: { name: 'Goods Received', title: 'Goods received', icon: 9 },
+                8: { name: 'Approvals', title: 'Approvals', icon: 10 },
+                10: { name: 'Payments', title: 'Payments', icon: 11 },
+                9: { name: 'Budget Settings', title: 'Budget settings', icon: 11 },
+                5: { name: 'Weekly Report', title: 'Weekly report', icon: 4 },
+                3: { name: 'Audit Log', title: 'Audit log', icon: 3 },
+                4: { name: 'Evaluation', title: 'Evaluation', icon: 7 }
+            };
+            const cur = navMeta[tab];
+            $('place').textContent = cur.name;
+            $('title').textContent = cur.title;
+            $('actions').style.display = tab === 0 ? 'flex' : 'none';
+            $('run').style.display = state.rows.length ? 'none' : 'inline-flex';
+            $('run').disabled = busy || !!state.rows.length;
+            $('export').style.display = state.log.length ? 'inline-flex' : 'none';
+            $('charts').innerHTML = [0, 5, 9, 10].includes(tab)
+                ? '<div class="figures">' + [['Available budget', available], ['Paid', paidAmt], ['Reserved', pending], ['Weekly limit', limitAmt]].map(([label, n]) => '<div><small>' + label + '</small><b>' + money(n) + '</b></div>').join('') + '</div>'
+                : '';
+            const pendingCount = dbApprovals.filter(a => a.status === 'pending').length;
+            const menuOrder = [0, 1, 6, 2, 7, 8, 10, 9, 5, 3, 4];
+            $('tabs').innerHTML = menuOrder.map(i => {
+                const grp = i === 0 ? '<div class="group">Payments</div>' : i === 5 ? '<div class="group">Reporting</div>' : '';
+                const count = i === 8 && pendingCount ? '<span>' + pendingCount + '</span>' : '';
+                return grp + '<button ' + (tab === i ? 'class="active" aria-current="page"' : '') + ' onclick="go(' + i + ')">' + icon(navMeta[i].icon) + navMeta[i].name + count + '</button>';
+            }).join('');
+            $('reserve').textContent = !tab && available < reserveTarget() ? 'Available funds are ' + money(reserveTarget() - available) + ' below the ' + money(reserveTarget()) + ' rent reserve target.' : '';
+
+            if (tab === 0) {
+                $('view').innerHTML = `<div class="row toolbar"><div class="filters" id="filters"></div><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="query" aria-label="Search invoices" placeholder="Supplier, invoice or order" oninput="query=this.value;listBills()"></label></div><div id="bills"></div>`;
+                $('query').value = query;
+                listBills();
+                return;
+            }
+            const views = {
+                1: editor,
+                2: purchaseOrdersView,
+                3: auditView,
+                4: evaluate,
+                5: report,
+                6: suppliersView,
+                7: goodsReceivedView,
+                8: approvalsView,
+                9: budgetSettingsView,
+                10: paymentsView
+            };
+            $('view').innerHTML = '<section>' + views[tab]() + '</section>';
+            if (tab === 2 && showPoForm) renderPoItemsTable();
+            if (tab === 7 && showGrnForm) renderGrnItemsBox();
+        }
+        if (location.protocol === 'file:') $('notice').textContent = 'Open this page through your Python server at http://127.0.0.1:8765.';
+        else update('get');
+    </script>
+</body>
+
+</html>

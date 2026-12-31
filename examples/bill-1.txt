@@ -1,0 +1,5 @@
+Invoice: INV-001
+Supplier: Shree Traders
+Order: PO-101
+Amount: 5000
+Account: TEST-1001
